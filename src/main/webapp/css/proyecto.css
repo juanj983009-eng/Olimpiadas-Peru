@@ -1,0 +1,499 @@
+/* ============================================================
+   OLIMPIADAS PERÚ 2026 — proyecto.css
+   Capa de Animaciones Avanzadas, Física de Movimiento GPU y
+   Feedback Interactivo Premium · Semana 08
+   ============================================================ */
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 1 — FÍSICA DE MOVIMIENTO CON ACELERACIÓN POR HARDWARE
+   ──────────────────────────────────────────────────────────────
+   Usamos exclusivamente `transform` y `opacity` para animar,
+   ya que son las únicas propiedades que el navegador puede
+   delegar al compositor de GPU sin forzar un re-layout (reflow).
+   La curva cubic-bezier(0.25, 0.8, 0.25, 1) replica la física
+   de Material Design: arranque rápido y frenado suave.
+   `will-change` avisa al navegador con anticipación para crear
+   una capa de composición dedicada antes del hover.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1a. Tarjetas de medallas / resumen (estadisticas.html) ── */
+.medalla-card {
+    /* Fuerza al navegador a promover el elemento a capa GPU */
+    /* [SÍLABO_UTP] Semana 7: Aceleración GPU (will-change para optimizar transform y evitar Reflows/Repaints) */
+    will-change: transform, opacity, box-shadow;
+    /* Curva de tiempo que garantiza 60 fps en dispositivos móviles */
+    transition:
+        transform  0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity    0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    /* Aislamiento de contexto de apilamiento para el shine */
+    isolation: isolate;
+}
+
+.medalla-card:hover {
+    /* translateY usa la GPU sin afectar el flujo del documento */
+    transform: translateY(-10px);
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.16),
+        0 8px 16px rgba(0, 0, 0, 0.10);
+}
+
+/* ── 1b. Contenedor principal del formulario (registro.html) ── */
+.card-registro {
+    will-change: transform, box-shadow;
+    transition:
+        transform  0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    isolation: isolate;
+}
+
+.card-registro:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 32px 64px rgba(0, 0, 0, 0.14),
+        0 8px 24px rgba(217, 30, 24, 0.12);
+}
+
+/* ── 1c. Tarjetas glassmorphism del índice (card-olimpica) ─── */
+/* Refuerzo GPU sobre la definición base de estilos.css */
+.card-olimpica {
+    will-change: transform, box-shadow;
+    /* La transición ya usa cubic-bezier en estilos.css;
+       aquí solo se afina la propiedad transform de forma explícita */
+    transition:
+        transform  0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    isolation: isolate;
+}
+
+.card-olimpica:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+        0 28px 56px rgba(0, 0, 0, 0.18),
+        0 8px 24px rgba(217, 30, 24, 0.28);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 2 — EFECTO DE DESTELLO LUMÍNICO (SHINE EFFECT)
+   ──────────────────────────────────────────────────────────────
+   El pseudo-elemento ::before actúa como "rayo de luz" que
+   cruza la tarjeta en diagonal. Usamos un degradado translúcido
+   con skewX para simular la refracción de luz sobre superficie
+   lacada. La animación se dispara únicamente en hover para no
+   consumir recursos de forma continua.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Shine en tarjetas glassmorphism del índice */
+.card-olimpica::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    /* Comienza fuera del borde izquierdo */
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    /* Degradado blanco translúcido en ángulo para efecto de luz */
+    background: linear-gradient(
+        105deg,
+        transparent       0%,
+        rgba(255,255,255,0.08) 40%,
+        rgba(255,255,255,0.28) 50%,
+        rgba(255,255,255,0.08) 60%,
+        transparent       100%
+    );
+    /* Inclinación del destello para ángulo premium */
+    transform: skewX(-20deg);
+    /* El z-index negativo evita tapar el contenido */
+    z-index: 0;
+    /* Transición lenta → el destello "viaja" sobre la superficie */
+    transition: left 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+    pointer-events: none;
+}
+
+.card-olimpica:hover::before {
+    /* Al hacer hover el destello cruza de izquierda a derecha */
+    left: 160%;
+}
+
+/* Asegura que el contenido quede por encima del shine */
+.card-olimpica .card-body,
+.card-olimpica .card-icon,
+.card-olimpica h4,
+.card-olimpica p {
+    position: relative;
+    z-index: 1;
+}
+
+/* Shine en tarjetas de medalla */
+.medalla-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent            0%,
+        rgba(255,255,255,0.06) 40%,
+        rgba(255,255,255,0.22) 50%,
+        rgba(255,255,255,0.06) 60%,
+        transparent            100%
+    );
+    transform: skewX(-20deg);
+    z-index: 0;
+    transition: left 0.50s cubic-bezier(0.25, 0.8, 0.25, 1);
+    pointer-events: none;
+}
+
+.medalla-card:hover::before {
+    left: 160%;
+}
+
+/* Contenido de medalla por encima del shine */
+.medalla-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 3 — FEEDBACK DE FOCO EN FORMULARIOS (registro.html)
+   ──────────────────────────────────────────────────────────────
+   :focus-within detecta cuando CUALQUIER descendiente del
+   contenedor tiene el foco de teclado. Esto mejora la UX porque
+   el usuario ve el contexto completo del campo resaltado, no
+   solo el input en sí.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Wrapper del grupo de input (input-group-olimpica) */
+.input-group-olimpica {
+    transition:
+        transform  0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 8px;
+}
+
+.input-group-olimpica:focus-within {
+    /* Ligero desplazamiento hacia adelante — guía visualmente la atención */
+    transform: translateY(-2px);
+    /* Sombreado con el Rojo Perú que confirma el contexto activo */
+    box-shadow:
+        0 0 0 3px rgba(217, 30, 24, 0.18),
+        0 4px 12px rgba(217, 30, 24, 0.12);
+}
+
+/* Iluminación del borde con degradado Rojo Perú al enfocar */
+.input-group-olimpica:focus-within .input-group-text {
+    /* El ícono de guía izquierdo escala un 10% — atrae la mirada */
+    transform: scale(1.10);
+    transition:
+        transform  0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        color      0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color 0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        background  0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    color: var(--rojo-peru, #D91E18);
+    /* Borde lateral con degradado simulando el rojo principal */
+    border-color: var(--rojo-peru, #D91E18);
+    background: rgba(217, 30, 24, 0.06);
+}
+
+/* Borde del input al estar en contexto de foco */
+.input-group-olimpica:focus-within .form-control-olimpica,
+.input-group-olimpica:focus-within .form-select-olimpica {
+    border-color: var(--rojo-peru, #D91E18);
+    background: #ffffff;
+    outline: none;
+    /* Se asegura que la sombra del input no compita con la del wrapper */
+    box-shadow: none;
+}
+
+/* Input individual sin input-group (ej: campo apellidos) */
+.form-control-olimpica:focus-within,
+.form-control-olimpica:focus {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 0 3px rgba(217, 30, 24, 0.18),
+        0 4px 12px rgba(217, 30, 24, 0.10);
+    transition:
+        transform  0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── 3a. Sombreado lateral dinámico en filas de tabla (registro) ── */
+/*
+   El box-shadow izquierdo con inset simula una "luz de borde"
+   que indica la fila activa. Se combina con el cambio de fondo
+   para crear profundidad sin mover los elementos del DOM.
+*/
+.tabla-olimpica tbody tr {
+    /* Aseguramos que la transición de box-shadow esté habilitada */
+    transition:
+        background-color 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow       0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+.tabla-olimpica tbody tr:hover {
+    background-color: rgba(217, 30, 24, 0.05) !important;
+    /* Sombra lateral izquierda como indicador de fila activa */
+    box-shadow: inset 4px 0 0 var(--rojo-peru, #D91E18);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 4 — GRILLA FLEXBOX MOBILE-FIRST (estadisticas.html)
+   ──────────────────────────────────────────────────────────────
+   Principio Mobile First: el valor base (sin media query) es
+   el diseño para el viewport más pequeño (320px).
+   flex-grow:1 / flex-shrink:1 / flex-basis:calc(...) permiten
+   que las tarjetas se distribuyan simétricamente sin media
+   queries rígidas, usando el algoritmo de flexbox para resolver
+   el layout de forma matemática.
+   ══════════════════════════════════════════════════════════════ */
+
+.medallero-grid {
+    /* [SÍLABO_UTP] Semana 9: Motores Layout (Flexbox unidimensional para distribución flexible de componentes) */
+    display: flex;
+    /* El wrapping es el mecanismo de colapso: cuando no caben
+       en una fila, bajan automáticamente */
+    flex-wrap: wrap;
+    gap: 1rem;
+    /* Alineación simétrica sin necesitar media queries */
+    justify-content: center;
+    align-items: stretch;
+}
+
+.medallero-grid .medalla-card {
+    /*
+     flex-grow: 1   → la tarjeta puede crecer para llenar espacio
+     flex-shrink: 1 → puede encogerse si el viewport es pequeño
+     flex-basis: clamp() → tamaño base calculado:
+       · min: 100% - 320px colapsa en 1 columna
+       · preferido: calc - ocupa aprox ¼ del contenedor
+       · max: 220px - no crece más en escritorio
+    */
+    /* [SÍLABO_UTP] Semana 8: Mobile-First (Unidades elásticas y clamp() para diseño responsivo sin breakpoints rígidos) */
+    flex: 1 1 clamp(140px, calc(25% - 1rem), 220px);
+    min-width: 0; /* Previene desbordamiento de texto en flex */
+}
+
+/* Imágenes y SVG dentro de tarjetas — directriz Semana 8 */
+.medalla-card img,
+.medalla-card svg {
+    /* Se adapta automáticamente al ancho del contenedor padre */
+    max-width: 100%;
+    height: auto;
+    /* object-fit:cover mantiene la proporción recortando,
+       no distorsionando la imagen */
+    object-fit: cover;
+    display: block;
+}
+
+/* Imágenes de banderas en la tabla (flag-img) */
+.flag-img {
+    max-width: 100%;
+    object-fit: cover;
+    /* Mejora el renderizado en retina */
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Breakpoint de seguridad para 320px — colapso a columna única */
+@media (max-width: 359px) {
+    .medallero-grid .medalla-card {
+        /* En pantallas muy pequeñas, ocupa el 100% del ancho */
+        flex: 1 1 100%;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 5 — SCROLLBAR ESTILIZADO (resultados.html y tablas)
+   ──────────────────────────────────────────────────────────────
+   -webkit-overflow-scrolling: touch activa el scroll con
+   inercia en iOS (efecto "lanzar y deslizar"), indispensable
+   para UX táctil fluida en tablas anchas.
+   Los pseudo-elementos ::-webkit-scrollbar-* son específicos
+   de motores WebKit/Blink (Chrome, Safari, Edge).
+   ══════════════════════════════════════════════════════════════ */
+
+.table-responsive {
+    /* Scroll horizontal fluido con inercia en pantallas táctiles */
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    overflow-y: visible;
+    /* Borde redondeado inferior para que la scrollbar quede contenida */
+    border-radius: 0 0 var(--radio-md, 16px) var(--radio-md, 16px);
+    /* Scrollbar siempre visible para indicar contenido horizontal */
+    scrollbar-width: thin;             /* Firefox */
+    scrollbar-color: #D91E18 #f0f2f5; /* Firefox: thumb / track */
+}
+
+/* ── Pista (track) — contenedor de la barra ── */
+.table-responsive::-webkit-scrollbar {
+    /* Grosor ultra-delgado para estética de precisión */
+    height: 6px;
+    width: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f0f2f5;
+    border-radius: 50px; /* Pista completamente redondeada */
+}
+
+/* ── Tirador (thumb) — parte arrastrable ── */
+.table-responsive::-webkit-scrollbar-thumb {
+    /* Rojo Perú institucional para coherencia de marca */
+    background: #D91E18;
+    /* Esquinas completamente redondeadas — estética táctil premium */
+    border-radius: 50px;
+    /* Borde transparente para crear efecto de padding sin espacio extra */
+    border: 1px solid transparent;
+    background-clip: content-box;
+    transition: background 0.2s ease;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    /* Al pasar el mouse, el tirador se oscurece para feedback activo */
+    background: #a31511;
+    background-clip: content-box;
+}
+
+.table-responsive::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ── Scrollbar global (tablas fuera de .table-responsive) ── */
+.tabla-olimpica {
+    /* Evita que las celdas con contenido largo rompan el layout */
+    table-layout: auto;
+    width: 100%;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 6 — REFINAMIENTOS DE ANIMACIONES GLOBALES
+   ──────────────────────────────────────────────────────────────
+   Mejoras adicionales de micro-animaciones para coherencia
+   cinematográfica en toda la aplicación.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Pulse mejorado para badge LIVE — respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: no-preference) {
+    .badge-live {
+        animation: pulse-live-gpu 1.6s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    }
+
+    @keyframes pulse-live-gpu {
+        0%, 100% {
+            /* Usamos solo transform+opacity (GPU safe) */
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+        }
+        50% {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+        }
+    }
+
+    /* Float del hero badge — acelerado por GPU */
+    @keyframes float-gpu {
+        0%, 100% { transform: translateY(0)    scale(1); }
+        50%       { transform: translateY(-5px) scale(1.01); }
+    }
+
+    .hero-badge {
+        animation: float-gpu 3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    }
+
+    /* Entrada de tarjetas con stagger — más fluida */
+    @keyframes fadeUpGpu {
+        from {
+            opacity: 0;
+            transform: translateY(28px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-in {
+        animation: fadeUpGpu 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    }
+}
+
+/* Accesibilidad: desactiva todas las animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 7 — OVERRIDES DE COMPATIBILIDAD (proyecto.css tiene menor
+         especificidad que estilos.css, por eso se mantiene
+         la cadena de herencia correcta)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Elimina el body duplicado del archivo original */
+body {
+    background: var(--gris-fondo, #f0f2f5);
+    /* Las demás propiedades de body viven en estilos.css */
+}
+
+/* Refinamiento del navbar — override de la regla genérica */
+.navbar-olimpiadas .nav-link:hover {
+    /* Reemplaza el !important del selector genérico .nav-link:hover */
+    color: #ffffff !important;
+}
+
+/**
+ * Overrides y estilos especificos para la grilla de resultados y cronograma.
+ * Restaura el diseno premium de la tarjeta contenedora y alinea el contenido
+ * de las celdas mediante flexbox para cumplir con el estándar corporativo.
+ */
+.card-contenido {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid var(--gris-borde, #e2e8f0) !important;
+}
+
+.card-header-olimpica {
+    background: #1E293B !important;
+    color: #ffffff !important;
+    border-bottom: 2px solid var(--rojo-peru, #D91E18) !important;
+}
+
+.tabla-olimpica tbody td,
+.tabla-olimpica tbody th {
+    padding: 1.2rem 1.5rem !important;
+    vertical-align: middle;
+}
+
+.celda-flex-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.celda-flex-content--vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    width: 100%;
+}

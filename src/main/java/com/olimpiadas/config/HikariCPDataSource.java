@@ -1,0 +1,60 @@
+package com.olimpiadas.config;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
+/**
+ * Componente de configuracion para la gestion del pool de conexiones HikariCP.
+ * Provee conexiones concurrentes seguras y optimizadas para el acceso a datos.
+ */
+public class HikariCPDataSource {
+
+    private static final HikariDataSource dataSource;
+
+    static {
+        HikariConfig config = new HikariConfig();
+
+        String dbUrl = System.getenv("DB_URL") != null ? System.getenv("DB_URL")
+                : "jdbc:postgresql://localhost:5432/olimpiadas_db";
+        String dbUser = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "postgres";
+        String dbPass = System.getenv("DB_PASS") != null ? System.getenv("DB_PASS") : "964236557";
+
+        config.setJdbcUrl(dbUrl);
+        config.setUsername(dbUser);
+        config.setPassword(dbPass);
+        config.setDriverClassName("org.postgresql.Driver");
+
+        config.setMaximumPoolSize(10);
+        config.setMinimumIdle(2);
+        config.setIdleTimeout(30000);
+        config.setConnectionTimeout(20000);
+        config.setMaxLifetime(1800000);
+
+        dataSource = new HikariDataSource(config);
+    }
+
+    private HikariCPDataSource() {
+    }
+
+    /**
+     * Obtiene una conexion activa del pool de conexiones.
+     *
+     * @return Connection lista para ejecutar operaciones SQL.
+     * @throws SQLException si ocurre un error al obtener la conexion.
+     */
+    public static Connection getConexion() throws SQLException {
+        return dataSource.getConnection();
+    }
+
+    /**
+     * Libera los recursos del pool de conexiones al detener la aplicacion.
+     */
+    public static void shutdown() {
+        if (dataSource != null && !dataSource.isClosed()) {
+            dataSource.close();
+        }
+    }
+}

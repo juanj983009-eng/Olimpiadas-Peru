@@ -1,0 +1,246 @@
+<!-- http://localhost:8081/atletas.html-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- [SÍLABO_UTP] Semana 1: Charset (Codificación UTF-8 para evitar fallos de renderizado) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Olimpiadas PERÚ 2026 – Lima, sede panamericana de la excelencia deportiva. Inscripciones, medallero y cronograma oficial.">
+    <title>Olimpiadas PERÚ 2026 – Inicio | Lima</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts (precargado) -->
+    <!-- [SÍLABO_UTP] Semana 2: CRP (Critical Rendering Path - Preconexión de fuentes externas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/proyecto.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <!-- [SÍLABO_UTP] Semana 3: Semántica (Contenedores semánticos HTML5 y accesibilidad) -->
+    <nav class="navbar navbar-expand-lg navbar-olimpiadas sticky-top" role="navigation" aria-label="Navegación principal">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="Olimpiadas Perú 2026 – Inicio">
+                <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+                OLIMPIADAS PERÚ
+            </a>
+
+            <!-- Toggler mobile -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal"
+                    aria-controls="navbarPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            <i class="bi bi-house-fill me-1" aria-hidden="true"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="registro.html">
+                            <i class="bi bi-person-plus-fill me-1" aria-hidden="true"></i>Registro
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="atletas.html">
+                            <i class="bi bi-people-fill me-1" aria-hidden="true"></i>Atletas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="estadisticas.html">
+                            <i class="bi bi-bar-chart-fill me-1" aria-hidden="true"></i>Medallero
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resultados.html">
+                            <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>Resultados
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-index" role="banner">
+        <div class="container text-center hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-broadcast" aria-hidden="true"></i>
+                Sede Oficial Lima · Perú
+            </div>
+            <h1 class="display-2 fw-black mb-3 hero-titulo">
+                LIMA <span class="hero-titulo-acento">2026</span>
+            </h1>
+            <p class="lead mb-4 hero-lead">
+                Sede Panamericana de la Excelencia Deportiva. Únete a la historia del deporte latinoamericano.
+            </p>
+
+            <!-- Stats rápidas -->
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <span class="stat-pill" aria-label="41 disciplinas deportivas">
+                    <i class="bi bi-lightning-fill" aria-hidden="true"></i>41 Disciplinas
+                </span>
+                <span class="stat-pill" aria-label="15000 atletas participantes">
+                    <i class="bi bi-people-fill" aria-hidden="true"></i>15 000 Atletas
+                </span>
+                <span class="stat-pill" aria-label="42 países participantes">
+                    <i class="bi bi-globe-americas" aria-hidden="true"></i>42 Países
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- DEPORTES -->
+    <section class="deportes-section" aria-labelledby="deportes-titulo">
+        <div class="container">
+            <h2 id="deportes-titulo" class="text-center fw-bold mb-2 animate-in seccion-subtitulo">
+                Disciplinas Destacadas
+            </h2>
+            <hr class="divider-rojo mb-5 mx-auto animate-in divider-rojo--corto">
+
+            <div class="row g-4">
+
+                <!-- Tarjeta Atletismo -->
+                <div class="col-md-4 animate-in animate-in-delay-1">
+                    <article class="deporte-card"
+                             style="background-image: url('assets/img/deportes/atletismo.jpg');"
+                             aria-label="Disciplina Atletismo">
+                        <div class="deporte-card-overlay">
+                            <i class="bi bi-activity deporte-card-icon" aria-hidden="true"></i>
+                            <h3 class="deporte-card-titulo">Atletismo</h3>
+                            <p class="deporte-card-sub">100m · 400m · Maratón · Saltos</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tarjeta Natación -->
+                <div class="col-md-4 animate-in animate-in-delay-2">
+                    <article class="deporte-card"
+                             style="background-image: url('assets/img/deportes/natacion.jpg');"
+                             aria-label="Disciplina Natación">
+                        <div class="deporte-card-overlay">
+                            <i class="bi bi-water deporte-card-icon" aria-hidden="true"></i>
+                            <h3 class="deporte-card-titulo">Natación</h3>
+                            <p class="deporte-card-sub">Libre · Mariposa · Relevos · Fondo</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tarjeta Vóley -->
+                <div class="col-md-4 animate-in animate-in-delay-3">
+                    <article class="deporte-card"
+                             style="background-image: url('assets/img/deportes/voley.jpg');"
+                             aria-label="Disciplina Vóley">
+                        <div class="deporte-card-overlay">
+                            <i class="bi bi-volleyball deporte-card-icon" aria-hidden="true"></i>
+                            <h3 class="deporte-card-titulo">Vóley</h3>
+                            <p class="deporte-card-sub">Indoor · Playa · Mixto</p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container py-5 mb-3" id="contenido-principal">
+
+        <!-- Acceso rápido con tarjetas glassmorphism -->
+        <h2 class="text-center fw-bold mb-2 animate-in seccion-subtitulo">
+            Acceso Rápido
+        </h2>
+        <hr class="divider-rojo mb-5 mx-auto animate-in divider-rojo--corto">
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Tarjeta Inscripción -->
+            <div class="col-md-4 animate-in animate-in-delay-1">
+                <a href="registro.html" class="card-olimpica h-100"
+                   aria-label="Ir a Inscripción de atletas">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-person-plus-fill card-icon" aria-hidden="true"></i>
+                        <h4>Inscripción</h4>
+                        <p>Registra nuevos atletas y delegaciones oficiales con acreditación digital.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Tarjeta Medallero -->
+            <div class="col-md-4 animate-in animate-in-delay-2">
+                <a href="estadisticas.html" class="card-olimpica h-100"
+                   aria-label="Ver medallero y estadísticas">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-bar-chart-line-fill card-icon" aria-hidden="true"></i>
+                        <h4>Medallero</h4>
+                        <p>Consulta el ranking en tiempo real de países con su conteo de medallas.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Tarjeta Resultados -->
+            <div class="col-md-4 animate-in animate-in-delay-3">
+                <a href="resultados.html" class="card-olimpica h-100"
+                   aria-label="Ver cronograma y resultados">
+                    <div class="card-body text-center p-5">
+                        <i class="bi bi-calendar-check-fill card-icon" aria-hidden="true"></i>
+                        <h4>Resultados</h4>
+                        <p>Horarios, sedes y estado en tiempo real de todas las competencias.</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-olimpico" role="contentinfo">
+        <div class="container text-center">
+            <p class="footer-brand">
+                <i class="bi bi-trophy-fill me-2 icon-oro" aria-hidden="true"></i>
+                OLIMPIADAS PERÚ 2026
+            </p>
+            <p class="footer-tagline">Lima · Sede Panamericana de la Excelencia Deportiva</p>
+
+            <!-- Redes sociales -->
+            <nav class="social-links" aria-label="Redes sociales">
+                <a href="#" class="social-link" aria-label="Facebook oficial">
+                    <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram oficial">
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter / X oficial">
+                    <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="YouTube oficial">
+                    <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <hr>
+
+            <p class="footer-copy">
+                © 2026 Comité Olímpico Peruano &nbsp;|&nbsp;
+                <span class="accent">Lima 2026</span>
+            </p>
+            <p class="footer-academic">Proyecto Académico — Desarrollo Web — Juan Parra </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

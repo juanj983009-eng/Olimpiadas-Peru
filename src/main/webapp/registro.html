@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Formulario de inscripción oficial de atletas para las Olimpiadas PERÚ 2026. Registro con acreditación digital.">
+    <title>Inscripción de Atletas – Olimpiadas PERÚ 2026</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/proyecto.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-olimpiadas sticky-top" role="navigation" aria-label="Navegación principal">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="Olimpiadas Perú 2026 – Inicio">
+                <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+                OLIMPIADAS PERÚ
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal"
+                    aria-controls="navbarPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-house-fill me-1" aria-hidden="true"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="registro.html" aria-current="page">
+                            <i class="bi bi-person-plus-fill me-1" aria-hidden="true"></i>Registro
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="atletas.html">
+                            <i class="bi bi-people-fill me-1" aria-hidden="true"></i>Atletas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="estadisticas.html">
+                            <i class="bi bi-bar-chart-fill me-1" aria-hidden="true"></i>Medallero
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resultados.html">
+                            <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>Resultados
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE TITLE -->
+    <section class="page-title-section page-title-section--imagen" aria-labelledby="titulo-pagina">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <div>
+                    <nav aria-label="Ruta de navegación">
+                        <ol class="breadcrumb mb-1 breadcrumb-sm">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-rojo text-decoration-none">Inicio</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Registro</li>
+                        </ol>
+                    </nav>
+                    <h1 id="titulo-pagina" class="mb-1">
+                        <i class="bi bi-person-plus-fill text-rojo me-2" aria-hidden="true"></i>
+                        Inscripción de Atletas
+                    </h1>
+                    <p class="subtitle">Completa el formulario con los datos oficiales del deportista.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container pb-5" id="contenido-principal">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+
+                <div class="card-registro animate-in">
+                    <div class="row g-0">
+
+                        <!-- Panel lateral decorativo -->
+                        <aside class="col-md-4 panel-lateral-registro d-none d-md-flex" aria-label="Beneficios de inscripción">
+                            <div>
+                                <i class="bi bi-person-badge-fill icon-principal" aria-hidden="true"></i>
+                                <h2>Únete a la Élite</h2>
+                                <p>Forma parte de la delegación más grande en la historia de los juegos panamericanos.</p>
+                                <hr class="panel-separator">
+                                <div class="check-item">
+                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                    Registro Oficial Lima 2026
+                                </div>
+                                <div class="check-item">
+                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                    Acreditación Digital
+                                </div>
+                                <div class="check-item">
+                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                    Acceso a Todas las Sedes
+                                </div>
+                                <div class="check-item">
+                                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                                    Kit Oficial del Atleta
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Formulario -->
+                        <div class="col-md-8 bg-white p-4 p-md-5">
+                            <h2 class="mb-2 fw-bold form-titulo">
+                                Formulario de Inscripción
+                            </h2>
+                            <p class="text-muted mb-4 form-subtitulo">
+                                Todos los campos son obligatorios. Complete con datos oficiales.
+                            </p>
+
+                            <form id="formInscripcion" novalidate aria-label="Formulario de inscripción de atletas">
+
+                                <!-- ── Datos personales ── -->
+                                <fieldset class="mb-4">
+                                    <legend class="form-label-olimpica text-rojo mb-3 legend-sm">
+                                        <i class="bi bi-person-fill me-1" aria-hidden="true"></i>Datos Personales
+                                    </legend>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="nombres" class="form-label-olimpica">Nombres</label>
+                                            <div class="input-group input-group-olimpica">
+                                                <span class="input-group-text" aria-hidden="true">
+                                                    <i class="bi bi-person"></i>
+                                                </span>
+                                                <input type="text"
+                                                       id="nombres"
+                                                       name="nombres"
+                                                       class="form-control form-control-olimpica"
+                                                       placeholder="Ej. Juan Carlos"
+                                                       autocomplete="given-name"
+                                                       required
+                                                       aria-required="true">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="apellidos" class="form-label-olimpica">Apellidos</label>
+                                            <input type="text"
+                                                   id="apellidos"
+                                                   name="apellidos"
+                                                   class="form-control form-control-olimpica"
+                                                   placeholder="Ej. Pérez Quispe"
+                                                   autocomplete="family-name"
+                                                   required
+                                                   aria-required="true">
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- ── Detalles de competencia (tabla semántica) ── -->
+                                <fieldset class="mb-4">
+                                    <legend class="form-label-olimpica text-rojo mb-3 legend-sm">
+                                        <i class="bi bi-award-fill me-1" aria-hidden="true"></i>Detalles de Competencia
+                                    </legend>
+                                    <div class="table-wrapper">
+                                        <div class="table-responsive">
+                                            <table class="table tabla-olimpica mb-0"
+                                                   aria-label="Selección de disciplina, categoría e identificación del atleta">
+                                                <caption>
+                                                    Asignación deportiva oficial
+                                                    <span class="caption-badge">Requerido</span>
+                                                </caption>
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col" id="th-delegacion">Delegación</th>
+                                                        <th scope="col" id="th-disciplina">Disciplina</th>
+                                                        <th scope="col" id="th-categoria">Categoría</th>
+                                                        <th scope="col" id="th-documento">DNI / Pasaporte</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td headers="th-delegacion">
+                                                            <label for="delegacion" class="visually-hidden">Selecciona una delegación (país)</label>
+                                                            <select id="delegacion"
+                                                                    name="delegacion"
+                                                                    class="form-select form-select-olimpica border-0 shadow-none"
+                                                                    aria-required="true"
+                                                                    required>
+                                                                <option value="" disabled selected>Seleccionar…</option>
+                                                                <option value="Argentina">Argentina</option>
+                                                                <option value="Brasil">Brasil</option>
+                                                                <option value="Chile">Chile</option>
+                                                                <option value="Colombia">Colombia</option>
+                                                                <option value="Ecuador">Ecuador</option>
+                                                                <option value="Perú">Perú</option>
+                                                            </select>
+                                                        </td>
+                                                        <td headers="th-disciplina">
+                                                            <label for="disciplina" class="visually-hidden">Selecciona una disciplina deportiva</label>
+                                                            <select id="disciplina"
+                                                                    name="disciplina"
+                                                                    class="form-select form-select-olimpica border-0 shadow-none"
+                                                                    aria-required="true"
+                                                                    required>
+                                                                <option value="" disabled selected>Seleccionar…</option>
+                                                                <option value="atletismo">Atletismo</option>
+                                                                <option value="natacion">Natación</option>
+                                                                <option value="voley">Vóley</option>
+                                                                <option value="ciclismo">Ciclismo</option>
+                                                                <option value="judo">Judo</option>
+                                                                <option value="boxeo">Boxeo</option>
+                                                            </select>
+                                                        </td>
+                                                        <td headers="th-categoria">
+                                                            <label for="categoria" class="visually-hidden">Selecciona la categoría de competición</label>
+                                                            <select id="categoria"
+                                                                    name="categoria"
+                                                                    class="form-select form-select-olimpica border-0 shadow-none"
+                                                                    aria-required="true"
+                                                                    required>
+                                                                <option value="" disabled selected>Seleccionar…</option>
+                                                                <option value="juvenil">Juvenil (Sub-18)</option>
+                                                                <option value="mayores">Mayores (Open)</option>
+                                                                <option value="masters">Másters (+35)</option>
+                                                            </select>
+                                                        </td>
+                                                        <td headers="th-documento">
+                                                            <label for="documento" class="visually-hidden">Número de DNI o pasaporte</label>
+                                                            <!-- [SÍLABO_UTP] Semana 4: Formularios (Validación tipificada, required y Regex en cliente) -->
+                                                            <input type="text"
+                                                                   id="documento"
+                                                                   name="documento"
+                                                                   class="form-control form-control-olimpica border-0 shadow-none"
+                                                                   placeholder="00000000-A"
+                                                                   pattern="[A-Za-z0-9\-]{6,20}"
+                                                                   aria-describedby="documento-ayuda"
+                                                                   required>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <td colspan="4" class="tabla-ayuda-pie">
+                                                            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                                                            Use el documento con el que figura en la Federación Nacional.
+                                                        </td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- ── Contacto (tabla semántica con colspan) ── -->
+                                <fieldset class="mb-4">
+                                    <legend class="form-label-olimpica text-rojo mb-3 legend-sm">
+                                        <i class="bi bi-envelope-fill me-1" aria-hidden="true"></i>Información de Contacto
+                                    </legend>
+                                    <div class="table-wrapper">
+                                        <div class="table-responsive">
+                                            <table class="table tabla-olimpica mb-0"
+                                                   aria-label="Datos de contacto del atleta o representante">
+                                                <caption>
+                                                    Información de contacto
+                                                    <span class="caption-badge">Delegado / Atleta</span>
+                                                </caption>
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col" colspan="2" id="th-contacto-email">
+                                                            Correo Electrónico (campo único)
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <!-- colspan="2": el email ocupa toda la fila -->
+                                                        <td colspan="2" headers="th-contacto-email">
+                                                            <label for="email" class="visually-hidden">Correo electrónico del atleta o representante</label>
+                                                            <div class="input-group input-group-olimpica">
+                                                                <span class="input-group-text" aria-hidden="true">
+                                                                    <i class="bi bi-envelope"></i>
+                                                                </span>
+                                                                <input type="email"
+                                                                       id="email"
+                                                                       name="email"
+                                                                       class="form-control form-control-olimpica"
+                                                                       placeholder="correo@delegacion.pe"
+                                                                       autocomplete="email"
+                                                                       required
+                                                                       aria-required="true">
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td headers="th-contacto-email">
+                                                            <label for="telefono" class="form-label-olimpica d-block mb-1">Teléfono</label>
+                                                            <div class="input-group input-group-olimpica">
+                                                                <span class="input-group-text" aria-hidden="true">
+                                                                    <i class="bi bi-phone"></i>
+                                                                </span>
+                                                                <input type="tel"
+                                                                       id="telefono"
+                                                                       name="telefono"
+                                                                       class="form-control form-control-olimpica"
+                                                                       placeholder="+51 999 000 000"
+                                                                       autocomplete="tel"
+                                                                       aria-required="true"
+                                                                       required>
+                                                            </div>
+                                                        </td>
+                                                        <td headers="th-contacto-email">
+                                                            <label for="ciudad" class="form-label-olimpica d-block mb-1">Ciudad / País</label>
+                                                            <div class="input-group input-group-olimpica">
+                                                                <span class="input-group-text" aria-hidden="true">
+                                                                    <i class="bi bi-geo-alt"></i>
+                                                                </span>
+                                                                <input type="text"
+                                                                       id="ciudad"
+                                                                       name="ciudad"
+                                                                       class="form-control form-control-olimpica"
+                                                                       placeholder="Lima, Perú"
+                                                                       autocomplete="address-level2"
+                                                                       aria-required="true"
+                                                                       required>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <!-- Submit -->
+                                <div class="pt-2">
+                                    <button type="submit" id="btnRegistro" class="btn-registro">
+                                        Completar Registro
+                                        <i class="bi bi-send-fill" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div><!-- /col formulario -->
+
+                    </div><!-- /row g-0 -->
+                </div><!-- /card-registro -->
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-olimpico" role="contentinfo">
+        <div class="container text-center">
+            <p class="footer-brand">
+                <i class="bi bi-trophy-fill me-2 icon-oro" aria-hidden="true"></i>
+                OLIMPIADAS PERÚ 2026
+            </p>
+            <p class="footer-tagline">Lima · Sede Panamericana de la Excelencia Deportiva</p>
+
+            <nav class="social-links" aria-label="Redes sociales">
+                <a href="#" class="social-link" aria-label="Facebook oficial">
+                    <i class="bi bi-facebook" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram oficial">
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter / X oficial">
+                    <i class="bi bi-twitter-x" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="YouTube oficial">
+                    <i class="bi bi-youtube" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <hr>
+
+            <p class="footer-copy">
+                © 2026 Comité Olímpico Peruano &nbsp;|&nbsp;
+                <span class="accent">Lima 2026</span>
+            </p>
+            <p class="footer-academic">Proyecto Académico — Desarrollo Web — Juan Parra </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!--
+        registro.js: módulo de integración con el Servlet backend.
+        type="module" → habilita 'use strict' automáticamente y espera al DOM.
+        Se coloca al final del body para no bloquear el renderizado.
+    -->
+    <script src="js/registro.js" type="module"></script>
+</body>
+</html>

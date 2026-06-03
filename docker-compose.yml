@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: olimpiadas_db
+    environment:
+      POSTGRES_DB: olimpiadas_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: SecretEnterprisePassword123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - network-olimpiadas
+
+  olympic-app:
+    build: .
+    container_name: olimpiadas_web_app
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres-db:5432/olimpiadas_db
+      - DB_USER=postgres
+      - DB_PASS=SecretEnterprisePassword123
+    depends_on:
+      - postgres-db
+    networks:
+      - network-olimpiadas
+
+networks:
+  network-olimpiadas:
+    driver: bridge

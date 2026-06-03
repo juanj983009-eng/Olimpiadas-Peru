@@ -1,0 +1,2109 @@
+/* ============================================================
+   OLIMPIADAS PERÚ 2026 — Sistema de Diseño Premium
+   Semana 04 | Bootstrap 5 + Custom CSS
+   ============================================================ */
+
+/* ── 0. FUENTES GOOGLE ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+/* ── 1. VARIABLES GLOBALES ─────────────────────────────────── */
+/* [SÍLABO_UTP] Semana 6: Design Tokens (Variables CSS en el selector :root) */
+:root {
+    /* Paleta Perú */
+    --rojo-peru:       #D91E18;
+    --rojo-oscuro:     #a31511;
+    --rojo-glow:       rgba(217, 30, 24, 0.35);
+    --rojo-suave:      rgba(217, 30, 24, 0.08);
+
+    /* Dorados Olímpicos */
+    --oro:             #FFD700;
+    --plata:           #C0C0C0;
+    --bronce:          #CD7F32;
+
+    /* Neutros */
+    --oscuro-deep:     #0d0f14;
+    --oscuro-card:     #161a22;
+    --oscuro-surface:  #1e2330;
+    --gris-fondo:      #f0f2f5;
+    --gris-borde:      #e2e8f0;
+    --blanco:          #ffffff;
+    --texto-principal: #1a202c;
+    --texto-muted:     #64748b;
+
+    /* Glassmorphism */
+    --glass-bg:        rgba(255, 255, 255, 0.72);
+    --glass-blur:      blur(18px);
+    --glass-border:    rgba(255, 255, 255, 0.45);
+
+    /* Sombras */
+    --sombra-sm:       0 2px 8px rgba(0, 0, 0, 0.08);
+    --sombra-md:       0 8px 32px rgba(0, 0, 0, 0.12);
+    --sombra-lg:       0 20px 60px rgba(0, 0, 0, 0.18);
+    --sombra-roja:     0 8px 32px rgba(217, 30, 24, 0.28);
+
+    /* Radios */
+    --radio-sm:        8px;
+    --radio-md:        16px;
+    --radio-lg:        24px;
+
+    /* Tipografía */
+    --fuente-titulo:   'Outfit', sans-serif;
+    --fuente-cuerpo:   'Inter', sans-serif;
+
+    /* Transiciones — curva premium garantiza 60 fps en GPU */
+    --transicion:        all 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transicion-rapida: all 0.20s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── 2. RESET & BASE ───────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--gris-fondo);
+    color: var(--texto-principal);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+}
+
+/* ── 3. NAVBAR PREMIUM ─────────────────────────────────────── */
+.navbar-olimpiadas {
+    background: linear-gradient(135deg, var(--rojo-peru) 0%, var(--rojo-oscuro) 100%) !important;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 0.75rem 0;
+    transition: var(--transicion);
+    box-shadow: var(--sombra-roja);
+}
+
+.navbar-olimpiadas .navbar-brand {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 1.5px;
+    color: var(--blanco) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transicion);
+}
+
+.navbar-olimpiadas .navbar-brand:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+}
+
+.navbar-olimpiadas .navbar-brand .bi {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+}
+
+.navbar-olimpiadas .nav-link {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 0.80rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radio-sm);
+    transition: var(--transicion);
+    position: relative;
+}
+
+.navbar-olimpiadas .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 60%;
+    height: 2px;
+    background: var(--oro);
+    border-radius: 2px;
+    transition: var(--transicion);
+}
+
+.navbar-olimpiadas .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-olimpiadas .nav-link:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-olimpiadas .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 -2px 0 var(--oro);
+}
+
+.navbar-olimpiadas .nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.navbar-toggler {
+    border: 1.5px solid rgba(255,255,255,0.5) !important;
+    border-radius: var(--radio-sm) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* ── 4. PAGE HEADER ───────────────────────────────────────── */
+.page-hero {
+    background: linear-gradient(160deg, var(--blanco) 0%, #fff5f5 100%);
+    border-bottom: 1px solid var(--gris-borde);
+    padding: 4rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, var(--rojo-suave) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.page-hero h1 {
+    font-family: var(--fuente-titulo);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--texto-principal);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.page-hero h1 span.highlight {
+    background: linear-gradient(90deg, var(--rojo-peru), #ff4d4a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-hero .lead {
+    font-family: var(--fuente-cuerpo);
+    font-size: 1.15rem;
+    color: var(--texto-muted);
+    font-weight: 400;
+}
+
+/* ── 5. TARJETAS GLASSMORPHISM (INDEX) ─────────────────────── */
+.card-olimpica {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: var(--radio-lg) !important;
+    box-shadow: var(--sombra-md);
+    /* Solo transform+opacity en la transición → delegado a GPU compositor */
+    transition:
+        transform     0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow    0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color  0.38s cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity       0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    /* Promueve el elemento a capa GPU antes del hover */
+    will-change: transform, box-shadow;
+    /* Contexto de aislamiento para el pseudo-elemento shine */
+    isolation: isolate;
+}
+
+/* Barra superior decorativa (mantiene su lógica original) */
+.card-olimpica::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rojo-peru), var(--oro));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 2; /* Por encima del shine de proyecto.css */
+}
+
+/* Shine cross (definido en proyecto.css ::before se usa con z-index: 0)
+   Para no colisionar, el stripe superior usa z-index: 2 */
+
+.card-olimpica:hover {
+    /* translateY(-10px) → elevación fluida acelerada por GPU */
+    transform: translateY(-10px) scale(1.02);
+    /* Sombra de gran profundidad: capa base + proyección roja */
+    box-shadow:
+        0 28px 56px rgba(0, 0, 0, 0.18),
+        0 8px 24px rgba(217, 30, 24, 0.28);
+    border-color: rgba(217, 30, 24, 0.3) !important;
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-olimpica:hover::before {
+    transform: scaleX(1);
+}
+
+.card-olimpica .card-icon {
+    font-size: 3rem;
+    transition: var(--transicion);
+    display: block;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--rojo-peru), var(--rojo-oscuro));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-olimpica:hover .card-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+.card-olimpica h4 {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--texto-principal);
+    margin-bottom: 0.5rem;
+    transition: var(--transicion);
+}
+
+.card-olimpica:hover h4 {
+    color: var(--rojo-peru);
+}
+
+.card-olimpica p {
+    color: var(--texto-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Stats counter en index */
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--rojo-suave);
+    color: var(--rojo-peru);
+    border: 1px solid rgba(217, 30, 24, 0.2);
+    border-radius: 50px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: var(--fuente-titulo);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* ── 6. SECCIÓN HERO INDEX ────────────────────────────────── */
+/* ── § 20: Hero con imagen de fondo de alto impacto ───────── */
+.hero-index {
+    background:
+        linear-gradient(160deg,
+            rgba(10, 10, 20, 0.70) 0%,
+            rgba(180, 0, 0, 0.52) 50%,
+            rgba(10, 10, 20, 0.68) 100%
+        ),
+        url('../assets/img/hero/hero-bg.jpg') center 40% / cover no-repeat;
+    padding: 7rem 0 5.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-index::before {
+    content: 'LIMA 2026';
+    position: absolute;
+    font-family: var(--fuente-titulo);
+    font-weight: 900;
+    font-size: 18rem;
+    /* Aclarado a blanco translúcido para visibilidad sobre fondo oscuro */
+    color: rgba(255, 255, 255, 0.05);
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -5px;
+    line-height: 1;
+}
+
+/* Texto del hero adaptado a fondo oscuro — contraste WCAG AA */
+.hero-index .hero-titulo {
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+
+.hero-index .hero-lead {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Stat-pills glassmorphism sobre fondo oscuro */
+.hero-index .stat-pill {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.30);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(90deg, var(--rojo-peru), #ff4d4a);
+    color: white;
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: var(--fuente-titulo);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--sombra-roja);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+}
+
+/* ── 7. TABLAS PREMIUM ────────────────────────────────────── */
+.table-wrapper {
+    border-radius: var(--radio-lg);
+    overflow: hidden;
+    box-shadow: var(--sombra-md);
+    border: 1px solid var(--gris-borde);
+    background: var(--blanco);
+}
+
+/* Caption superior como header premium */
+.table > caption {
+    caption-side: top;
+    padding: 1.1rem 1.5rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--texto-principal);
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border-bottom: 2px solid var(--gris-borde);
+    text-align: left;
+    letter-spacing: 0.3px;
+}
+
+.table > caption .caption-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--rojo-suave);
+    color: var(--rojo-peru);
+    border-radius: 50px;
+    padding: 0.2rem 0.7rem;
+    margin-left: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+/* Encabezados de tabla */
+.tabla-olimpica thead tr th,
+.tabla-olimpica thead tr td {
+    background: linear-gradient(135deg, var(--rojo-peru) 0%, var(--rojo-oscuro) 100%);
+    color: #ffffff;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1rem 1.2rem;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Filas del tbody */
+.tabla-olimpica tbody tr {
+    /* Solo propiedades GPU-safe + box-shadow para el borde lateral */
+    transition:
+        background-color 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow       0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-bottom: 1px solid var(--gris-borde);
+    position: relative;
+}
+
+.tabla-olimpica tbody tr:hover {
+    background-color: var(--rojo-suave) !important;
+    /* Sombreado lateral izquierdo dinámico — marca la fila activa */
+    box-shadow: inset 4px 0 0 var(--rojo-peru);
+    transform: none; /* Sin movimiento vertical para no romper rowspan */
+}
+
+.tabla-olimpica tbody tr:last-child {
+    border-bottom: none;
+}
+
+.tabla-olimpica tbody td,
+.tabla-olimpica tbody th {
+    padding: 0.85rem 1.2rem;
+    vertical-align: middle;
+    font-size: 0.92rem;
+    color: var(--texto-principal);
+}
+
+/* th de fila (scope=row) */
+.tabla-olimpica tbody th[scope="row"] {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    color: var(--texto-principal);
+    background: #fafbfc;
+    border-right: 2px solid var(--gris-borde);
+    font-size: 0.85rem;
+}
+
+/* Tfoot */
+.tabla-olimpica tfoot tr {
+    background: linear-gradient(135deg, #f1f3f5, #e9ecef);
+    border-top: 2px solid var(--gris-borde);
+}
+
+.tabla-olimpica tfoot td,
+.tabla-olimpica tfoot th {
+    padding: 0.9rem 1.2rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--texto-principal);
+}
+
+/* ── 7a. CELDA ROWSPAN (Atletismo) – efecto "bloque evento" ── */
+.celda-evento-principal {
+    background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 100%) !important;
+    border-left: 4px solid #3b82f6 !important;
+    border-right: 1px solid #bfdbfe !important;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #1d4ed8;
+    text-align: center;
+    position: relative;
+}
+
+.celda-evento-principal::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -4px;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    border-radius: 0 2px 2px 0;
+}
+
+.celda-evento-principal .evento-nombre {
+    display: block;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.celda-evento-principal .evento-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #3b82f6;
+    font-weight: 500;
+    font-family: var(--fuente-cuerpo);
+    margin-top: 0.25rem;
+}
+
+/* ── 7b. CELDA COLSPAN (Receso) ──────────────────────────── */
+.celda-receso {
+    background: linear-gradient(90deg, #fffbeb, #fef3c7) !important;
+    border-left: 4px solid var(--oro) !important;
+    border-right: 4px solid var(--oro) !important;
+    color: #92400e !important;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* ── 7c. CELDA ÉXITO (Final Ciclismo) ─────────────────────── */
+.celda-exito {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7) !important;
+    border-left: 3px solid #22c55e !important;
+    color: #15803d !important;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+}
+
+/* ── 8. MEDALLERO ─────────────────────────────────────────── */
+.fila-pais-lider td,
+.fila-pais-lider th {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.06), transparent) !important;
+}
+
+.medalla-oro   { color: #b45309; font-size: 1.3rem; }
+.medalla-plata { color: #64748b; font-size: 1.3rem; }
+.medalla-bronce { color: #92400e; font-size: 1.3rem; }
+
+.badge-total {
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.flag-img {
+    width: 32px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: var(--sombra-sm);
+    margin-right: 0.6rem;
+    vertical-align: middle;
+}
+
+.puesto-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.75rem;
+    font-family: var(--fuente-titulo);
+    margin-right: 0.6rem;
+}
+
+.puesto-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #fff; box-shadow: 0 2px 8px rgba(251,191,36,0.5); }
+.puesto-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; }
+
+/* ── 9. FORMULARIO DE INSCRIPCIÓN ─────────────────────────── */
+.card-registro {
+    border-radius: var(--radio-lg) !important;
+    border: none !important;
+    box-shadow: var(--sombra-lg) !important;
+    overflow: hidden;
+}
+
+.panel-lateral-registro {
+    background: linear-gradient(160deg, var(--rojo-peru) 0%, var(--rojo-oscuro) 100%);
+    padding: 3rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-lateral-registro::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.panel-lateral-registro::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -40px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.panel-lateral-registro .icon-principal {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    position: relative;
+    z-index: 1;
+}
+
+.panel-lateral-registro h2 {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.panel-lateral-registro p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    position: relative;
+    z-index: 1;
+    text-align: left;
+}
+
+.check-item .bi {
+    color: var(--oro);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Formulario inputs */
+.form-label-olimpica {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--texto-muted);
+    margin-bottom: 0.4rem;
+}
+
+.form-control-olimpica,
+.form-select-olimpica {
+    border: 1.5px solid var(--gris-borde);
+    border-radius: var(--radio-sm);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.9rem;
+    background: #fafbfc;
+    color: var(--texto-principal);
+    transition: var(--transicion);
+}
+
+.form-control-olimpica:focus,
+.form-select-olimpica:focus {
+    border-color: var(--rojo-peru);
+    box-shadow: 0 0 0 3px var(--rojo-glow);
+    background: #fff;
+    outline: none;
+}
+
+.input-group-olimpica .input-group-text {
+    background: var(--rojo-suave);
+    border: 1.5px solid var(--gris-borde);
+    border-right: none;
+    color: var(--rojo-peru);
+    border-radius: var(--radio-sm) 0 0 var(--radio-sm);
+}
+
+/* Botón Submit */
+.btn-registro {
+    background: linear-gradient(135deg, var(--rojo-peru) 0%, var(--rojo-oscuro) 100%);
+    border: none;
+    border-radius: var(--radio-md);
+    color: #fff;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    transition: var(--transicion);
+    box-shadow: var(--sombra-roja);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.btn-registro:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(217, 30, 24, 0.45);
+    color: #fff;
+}
+
+.btn-registro:active {
+    transform: translateY(0);
+}
+
+/* ── 10. BADGE LIVE ───────────────────────────────────────── */
+.badge-live {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-live {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+    50%       { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+/* ── 11. SECCIÓN PAGE TITLE (páginas internas) ────────────── */
+.page-title-section {
+    padding: 2.5rem 0 2rem;
+    border-bottom: 1px solid var(--gris-borde);
+    background: var(--blanco);
+    margin-bottom: 2.5rem;
+}
+
+.page-title-section h1 {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--texto-principal);
+}
+
+.page-title-section .subtitle {
+    color: var(--texto-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* ── 12. CARD WRAPPER GENÉRICO ──────────────────────────────*/
+.card-contenido {
+    background: var(--blanco);
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-md);
+    border: 1px solid var(--gris-borde);
+    overflow: hidden;
+    transition: var(--transicion);
+}
+
+.card-contenido:hover {
+    box-shadow: var(--sombra-lg);
+}
+
+.card-header-olimpica {
+    background: linear-gradient(135deg, var(--oscuro-deep) 0%, var(--oscuro-surface) 100%);
+    color: #fff;
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--rojo-peru);
+}
+
+.card-header-olimpica h5,
+.card-header-olimpica h2,
+.card-header-olimpica h3 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.card-header-olimpica .bi-trophy-fill {
+    color: var(--oro);
+    font-size: 1.2rem;
+}
+
+/* ── 13. FOOTER PREMIUM ──────────────────────────────────── */
+.footer-olimpico {
+    background: linear-gradient(160deg, var(--oscuro-deep) 0%, var(--oscuro-card) 100%);
+    border-top: 4px solid var(--rojo-peru);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 3rem 0 2rem;
+    margin-top: auto;
+}
+
+.footer-olimpico .footer-brand {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.footer-olimpico .footer-tagline {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 1.5rem;
+}
+
+.footer-olimpico hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 1.5rem 0;
+}
+
+.footer-olimpico .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-olimpico .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: var(--transicion);
+}
+
+.footer-olimpico .social-link:hover {
+    background: var(--rojo-peru);
+    border-color: var(--rojo-peru);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(217, 30, 24, 0.4);
+}
+
+.footer-olimpico .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.footer-olimpico .footer-copy .accent {
+    color: var(--rojo-peru);
+    font-weight: 700;
+}
+
+.footer-olimpico .footer-academic {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.28);
+    margin-top: 0.4rem;
+    margin-bottom: 0;
+}
+
+/* ── 14. ANIMACIONES GLOBALES ─────────────────────────────── */
+/*
+   Usamos transform+opacity en fadeUp para que el navegador
+   pueda ejecutar la animación completamente en el compositor GPU,
+   sin provocar re-paints del hilo principal.
+*/
+.animate-in {
+    animation: fadeUp 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    /* will-change preparado antes del primer frame */
+    will-change: opacity, transform;
+}
+
+.animate-in-delay-1 { animation-delay: 0.10s; }
+.animate-in-delay-2 { animation-delay: 0.20s; }
+.animate-in-delay-3 { animation-delay: 0.32s; }
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        /* translateY en lugar de margin — delegado a GPU */
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── 15. UTILIDADES ───────────────────────────────────────── */
+.text-rojo    { color: var(--rojo-peru) !important; }
+.bg-rojo      { background-color: var(--rojo-peru) !important; }
+.border-rojo  { border-color: var(--rojo-peru) !important; }
+
+.divider-rojo {
+    border: none;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rojo-peru), transparent);
+    border-radius: 2px;
+    margin: 1.5rem 0;
+}
+
+/* ── 16. RESPONSIVE — Mobile First ────────────────────────── */
+/*
+   Mobile First: los estilos base (sin media query) son para 320px.
+   Las media queries solo AÑADEN complejidad visual en viewports
+   más amplios, nunca la eliminan.
+*/
+
+/* ── Tarjetas de resumen medallero (estadisticas.html) ──────
+   Grilla Flexbox sin breakpoints rígidos:
+   · flex-wrap + flex-basis permite colapso natural a 1 columna
+   · Los valores clamp() calculan el tamaño óptimo en cualquier viewport
+*/
+.resumen-medallas-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+}
+
+.resumen-medallas-row > [class*="col-"] {
+    /* flex-grow:1 → crece para llenar el espacio disponible */
+    flex: 1 1 clamp(130px, calc(25% - 0.75rem), 200px);
+    min-width: 0;
+}
+
+/* ── Imágenes responsivas — directriz Semana 8 ── */
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.flag-img {
+    max-width: 100%;
+    object-fit: cover;
+    /* Preserva la calidad en pantallas de alta densidad */
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* ── table-responsive con scrollbar premium ── */
+.table-responsive {
+    -webkit-overflow-scrolling: touch; /* Inercia iOS */
+    overflow-x: auto;
+    /* Firefox scrollbar delgado */
+    scrollbar-width: thin;
+    scrollbar-color: var(--rojo-peru) var(--gris-fondo);
+}
+
+/* WebKit/Blink: Chrome, Safari, Edge */
+.table-responsive::-webkit-scrollbar         { height: 6px; }
+.table-responsive::-webkit-scrollbar-track   { background: var(--gris-fondo); border-radius: 50px; }
+.table-responsive::-webkit-scrollbar-thumb   { background: var(--rojo-peru); border-radius: 50px; background-clip: content-box; }
+.table-responsive::-webkit-scrollbar-thumb:hover { background: var(--rojo-oscuro); background-clip: content-box; }
+
+/* ── Breakpoint ≤ 768px ── */
+@media (max-width: 768px) {
+    .page-hero {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .page-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-index::before {
+        display: none; /* Watermark grande oculto en móvil */
+    }
+
+    .tabla-olimpica thead tr th {
+        font-size: 0.72rem;
+        padding: 0.75rem 0.8rem;
+    }
+
+    .tabla-olimpica tbody td,
+    .tabla-olimpica tbody th {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .panel-lateral-registro {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Hover atenuado en móvil — evita saltos visuales incómodos */
+    .card-olimpica:hover {
+        transform: translateY(-6px) scale(1.01);
+    }
+}
+
+/* ── Breakpoint ≤ 480px ── */
+@media (max-width: 480px) {
+    .footer-olimpico {
+        padding: 2rem 0 1.5rem;
+    }
+
+    .celda-receso {
+        font-size: 0.73rem;
+        letter-spacing: 0.8px;
+    }
+
+    /* En 320px las tarjetas de resumen colapsan a 2 columnas */
+    .resumen-medallas-row > [class*="col-"] {
+        flex: 1 1 calc(50% - 0.75rem);
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   § 17 — MICRO-INTERACCIONES PREMIUM
+   ──────────────────────────────────────────────────────────────
+   Todas las animaciones usan exclusivamente `transform` y
+   `box-shadow` para delegar el trabajo al compositor GPU y
+   garantizar 60 fps sin provocar re-layout.
+   `will-change` se declara en cada selector para que el
+   navegador cree la capa de composición ANTES del hover.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 17a. Stat-Cards (atletas.html) ─────────────────────────
+   Las tarjetas de estadísticas rápidas (#contador-atletas, etc.)
+   reciben elevación suave para reforzar la sensación de panel
+   interactivo y comunicar jerarquía visual al usuario.
+   § 18: Estilos base visuales integrados (migrados de atletas.html). */
+.stat-card {
+    /* Base visual */
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-left: 4px solid var(--rojo-peru);
+    /* Micro-interacción GPU */
+    will-change: transform, box-shadow;
+    transition:
+        transform  0.30s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.30s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: default;
+}
+
+.stat-card:hover {
+    /* translateY(-5px) → movimiento mínimo, máximo impacto visual */
+    transform: translateY(-5px);
+    /* Sombra de dos capas: base + capa de color acento para profundidad */
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Icono, valor y etiqueta de stat-card */
+.stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #FFF1F1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.stat-value {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: #1E293B;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #64748B;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ── 17b. Tarjetas de medalla — refuerzo :active ────────────
+   El hover ya está en proyecto.css (translateY -10px + shine).
+   Añadimos el feedback de clic (`:active`) para completar el
+   ciclo press → release y dar sensación de botón físico.    */
+.medalla-card {
+    cursor: pointer;
+}
+
+.medalla-card:active {
+    /* 2 % de compresión — feedback táctil de "pulsación real" */
+    transform: scale(0.98);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.10),
+        0 2px 4px  rgba(0, 0, 0, 0.06);
+    transition:
+        transform  0.10s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.10s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── 17c. Botón "Actualizar" (btn outline-secondary) ────────
+   Bootstrap lo renderiza como .btn.btn-outline-secondary.
+   Reforzamos con :active y cursor para consistencia de marca.  */
+.btn.btn-outline-secondary {
+    cursor: pointer;
+    transition:
+        color            0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        background-color 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color     0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        transform        0.14s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow       0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn.btn-outline-secondary:hover {
+    /* Tono más oscuro que el gris base para feedback claro */
+    background-color: #475569;
+    border-color:     #475569;
+    color:            #ffffff;
+    box-shadow: 0 4px 14px rgba(71, 85, 105, 0.35);
+}
+
+.btn.btn-outline-secondary:active {
+    transform: scale(0.98);
+    box-shadow: none;
+    transition-duration: 0.08s;
+}
+
+/* ── 17d. Botón "Nuevo Atleta" (.btn-nuevo-registro) ────────
+   Definición COMPLETA integrada (migrada de atletas.html).
+   Incluye base, :hover y :active para ciclo completo de gesto. */
+.btn-nuevo-registro {
+    background: linear-gradient(135deg, var(--rojo-peru), #FF4444);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.55rem 1.25rem;
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition:
+        transform     0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow    0.28s cubic-bezier(0.25, 0.8, 0.25, 1),
+        background    0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform, box-shadow;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.btn-nuevo-registro:hover {
+    background: linear-gradient(135deg, var(--rojo-oscuro), #CC0000);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(163, 0, 0, 0.40);
+}
+
+.btn-nuevo-registro:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+    transition:
+        transform  0.08s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.08s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── 17e. Botón Submit del formulario (.btn-registro) ────────
+   Ya tiene hover translateY(-3px). Añadimos el ciclo :active
+   para cierre semántico completo del gesto de clic.         */
+.btn-registro {
+    cursor: pointer;
+}
+
+.btn-registro:active {
+    transform: scale(0.98) translateY(0);
+    box-shadow: 0 4px 16px rgba(217, 30, 24, 0.30);
+    transition:
+        transform  0.08s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.08s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── 17f. Filas del Padrón de Atletas (.tabla-atletas tbody tr)
+   La clase `.tabla-atletas` del HTML de atletas.html es distinta
+   de `.tabla-olimpica`, por lo que necesita sus propias reglas.
+   El fondo #f8fafc es la guía de lectura horizontal suave.  */
+.tabla-atletas tbody tr {
+    transition:
+        background-color 0.20s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow       0.20s cubic-bezier(0.25, 0.8, 0.25, 1),
+        transform        0.20s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tabla-atletas tbody tr:hover {
+    /* Guía de lectura horizontal: fondo gris frío muy sutil */
+    background-color: #f8fafc !important;
+    /* Borde lateral izquierdo de acento — coherente con .tabla-olimpica */
+    box-shadow: inset 4px 0 0 var(--rojo-peru);
+    /* Micro-desplazamiento lateral que refuerza la selección de fila */
+    transform: translateX(3px);
+}
+
+/* Accesibilidad: la guía de lectura y el micro-desplazamiento
+   se desactivan si el usuario prefiere movimiento reducido.   */
+@media (prefers-reduced-motion: reduce) {
+    .stat-card,
+    .medalla-card,
+    .btn-nuevo-registro,
+    .btn-registro,
+    .tabla-atletas tbody tr {
+        transition: none !important;
+        transform:  none !important;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 18 — COMPONENTES EXCLUSIVOS DE ATLETAS.HTML
+   ──────────────────────────────────────────────────────────────
+   Migrado desde el bloque <style> interno de atletas.html.
+   Todas las variables locales sustituidas por tokens globales
+   de estilos.css para garantizar coherencia del sistema.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Wrapper de la tabla ──────────────────────────────────── */
+.tabla-atletas-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+/* ── Encabezado de la tabla ───────────────────────────────── */
+.tabla-atletas thead {
+    background: linear-gradient(135deg, var(--rojo-peru) 0%, #8B0000 100%);
+    color: #fff;
+}
+
+.tabla-atletas thead th {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 1rem 1.2rem;
+    border: none;
+    white-space: nowrap;
+}
+
+/* ── Celdas del cuerpo ────────────────────────────────────── */
+.tabla-atletas tbody td {
+    padding: 0.85rem 1.2rem;
+    vertical-align: middle;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+/* ── Avatar de iniciales ──────────────────────────────────── */
+.avatar-initials {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rojo-peru), #FF6B6B);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--fuente-titulo);
+}
+
+/* ── Contenedor nombre + avatar ───────────────────────────── */
+.atleta-nombre {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ── Badge ID ─────────────────────────────────────────────── */
+.badge-id {
+    background: #F1F5F9;
+    color: #64748B;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-family: var(--fuente-titulo);
+}
+
+/* ── Badge disciplina ─────────────────────────────────────── */
+.badge-disciplina {
+    background: #FFF1F1;
+    color: var(--rojo-peru);
+    border: 1px solid #FECDCD;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Badge categoría ──────────────────────────────────────── */
+.badge-categoria {
+    background: #F0FDF4;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* ── Spinner olímpico de carga ────────────────────────────── */
+.spinner-olimpico {
+    display: flex;
+    justify-content: center;
+}
+
+.spinner-ring {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #F1F5F9;
+    border-top-color: var(--rojo-peru);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Animación de entrada de filas ────────────────────────── */
+@keyframes fadeInRow {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-row {
+    opacity: 0;
+    animation: fadeInRow 0.35s ease forwards;
+}
+
+/* ── Encabezado de sección ────────────────────────────────── */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #1E293B;
+    margin: 0;
+}
+
+/* ── Badge contador de atletas ────────────────────────────── */
+.contador-badge {
+    background: var(--rojo-peru);
+    color: #fff;
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+}
+
+/* ── Botón secundario mini ────────────────────────────────── */
+.btn-registro-mini {
+    background: var(--rojo-peru);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition:
+        background 0.20s cubic-bezier(0.25, 0.8, 0.25, 1),
+        transform  0.14s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-registro-mini:hover {
+    background: var(--rojo-oscuro);
+    color: #fff;
+}
+
+.btn-registro-mini:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
+}
+
+/* ── Zona de error de red ─────────────────────────────────── */
+#zona-error {
+    font-size: 0.8rem;
+    color: #DC2626;
+    margin-top: 0.4rem;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 19 — CLASES UTILITARIAS (migradas desde style="" inline)
+   ──────────────────────────────────────────────────────────────
+   Cada clase encapsula exactamente los estilos inline que
+   reemplaza, manteniendo especificidad equivalente.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Breadcrumb de tamaño reducido ────────────────────────── */
+.breadcrumb-sm { font-size: 0.8rem; }
+
+/* ── Ícono dorado (trofeo en footer) ──────────────────────── */
+.icon-oro { color: var(--oro) !important; }
+
+/* ── Variantes de color para stat-card ────────────────────── */
+.stat-card--azul  { border-left-color: #2563EB; }
+.stat-card--verde { border-left-color: #16A34A; }
+
+.stat-icon--azul  { background: #EFF6FF; }
+.stat-icon--verde { background: #F0FDF4; }
+
+/* ── Texto del spinner de carga ───────────────────────────── */
+.spinner-texto { font-size: 0.9rem; }
+
+/* ── Subtítulo de sección (index — Acceso Rápido) ─────────── */
+.seccion-subtitulo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+/* ── Divider corto centrado ───────────────────────────────── */
+.divider-rojo--corto { width: 60px; }
+
+/* ── Título hero (sustituye style= en index.html) ─────────── */
+.hero-titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 900;
+    color: #fff; /* Claro sobre fondo imagen oscura */
+    text-shadow: 0 2px 20px rgba(0,0,0,0.35);
+}
+
+.hero-titulo-acento {
+    background: linear-gradient(90deg, #FF6B6B, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-lead {
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* ── Variantes de tarjetas de medalla (estadisticas.html) ─── */
+.medalla-card--oro    { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 1px solid #fcd34d; }
+.medalla-card--plata  { background: linear-gradient(135deg, #f8fafc, #f1f5f9); border: 1px solid #cbd5e1; }
+.medalla-card--bronce { background: linear-gradient(135deg, #fff7ed, #fed7aa); border: 1px solid #fdba74; }
+.medalla-card--total  { background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 1px solid #fca5a5; }
+
+/* ── Número y etiqueta de medalla ─────────────────────────── */
+.medalla-numero {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+.medalla-numero--oro    { color: #92400e; }
+.medalla-numero--plata  { color: #475569; }
+.medalla-numero--bronce { color: #92400e; }
+.medalla-numero--total  { color: #991b1b; }
+
+.medalla-etiqueta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.medalla-etiqueta--oro    { color: #b45309; }
+.medalla-etiqueta--plata  { color: #64748b; }
+.medalla-etiqueta--bronce { color: #c2410c; }
+.medalla-etiqueta--total  { color: #b91c1c; }
+
+.medalla-emoji-total { font-size: 1.5rem; margin-bottom: 0.25rem; }
+
+/* ── Columnas de tabla con ancho fijo ─────────────────────── */
+.col-id        { width: 70px; }
+.col-posicion  { width: 60px; }
+.col-horario   { width: 160px; }
+
+/* ── Variantes de badge-total por país ────────────────────── */
+.badge-total--azul  { background: #dbeafe; color: #1d4ed8; }
+.badge-total--rojo  { background: #fee2e2; color: #991b1b; }
+.badge-total--verde { background: #f0fdf4; color: #15803d; }
+.badge-total--gris  { background: #fafafa; color: #374151; border: 1px solid #e2e8f0; }
+
+/* ── Posición neutra (puesto 3+) ──────────────────────────── */
+.puesto-badge--neutro { background: #e2e8f0; color: #374151; }
+
+/* ── Colores de texto semánticos ──────────────────────────── */
+.texto-bronce { color: #b45309; }
+.text-azul    { color: #2563eb; }
+
+/* ── Celdas pie de tabla ──────────────────────────────────── */
+.tfoot-resumen     { padding-left: 1.5rem !important; }
+.tfoot-total-valor { font-size: 1rem; }
+
+/* ── Leyenda de colores (resultados.html) ─────────────────── */
+.leyenda-color {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+.leyenda-color--azul     { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-left: 3px solid #3b82f6; }
+.leyenda-color--amarillo { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 3px solid #fbbf24; }
+.leyenda-color--verde    { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-left: 3px solid #22c55e; }
+
+.leyenda-texto { font-size: 0.8rem; color: #64748b; }
+
+/* ── Indicadores de estado en cronograma ─────────────────── */
+.indicador-estado   { font-size: 0.5rem; vertical-align: middle; }
+.indicador-verde    { color: #22c55e; }
+.indicador-azul     { color: #3b82f6; }
+.indicador-gris     { color: #94a3b8; }
+
+/* ── Íconos deportivos ────────────────────────────────────── */
+.icon-natacion      { color: #0ea5e9; }
+.icon-natacion-fondo { color: #0891b2; }
+.icon-receso        { color: #f59e0b; }
+.icon-calendario    { color: #fbbf24; }
+.icon-voley         { color: #d97706; }
+.icon-judo          { color: #7c3aed; }
+
+/* ── Celdas de horario ────────────────────────────────────── */
+.celda-horario-fila { white-space: nowrap; }
+
+/* ── Badge de turnos múltiples ────────────────────────────── */
+.badge-turno {
+    display: inline-block;
+    background: rgba(59,130,246,0.15);
+    color: #1d4ed8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+/* ── Etiqueta de evento decisivo ──────────────────────────── */
+.evento-decisivo-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #166534;
+    margin-top: 0.2rem;
+}
+
+/* ── Nota informativa de tabla ────────────────────────────── */
+.nota-informativa {
+    background: #f8f9fa;
+    border-left: 4px solid var(--rojo-peru);
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+/* ── Formulario de inscripción ────────────────────────────── */
+.form-titulo    { font-family: var(--fuente-titulo); font-size: 1.4rem; }
+.form-subtitulo { font-size: 0.88rem; }
+.legend-sm      { font-size: 0.78rem; }
+
+.tabla-ayuda-pie {
+    font-size: 0.78rem;
+    color: #64748b;
+    padding: 0.6rem 1.2rem;
+}
+
+.panel-separator {
+    border-color: rgba(255,255,255,0.2);
+    margin: 1.5rem 0;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   § 20 — INTEGRACIÓN DE IMÁGENES (assets/img/)
+   ──────────────────────────────────────────────────────────────
+   Todas las imágenes usan object-fit:cover para preservar
+   proporción sin distorsión en cualquier viewport.
+   Los gradientes de overlay garantizan contraste WCAG AA
+   (ratio mínimo 4.5:1 texto normal / 3:1 texto grande).
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Banner de sección con imagen de fondo ────────────────── */
+section.page-title-section--imagen {
+    background-image:
+        linear-gradient(135deg,
+            rgba(204, 0, 0, 0.88) 0%,
+            rgba(100, 0, 0, 0.82) 100%
+        ),
+        url('../assets/img/secciones/atletas-banner.jpg');
+    background-position: center, center 35%;
+    background-size: auto, cover;
+    background-repeat: no-repeat, no-repeat;
+    border-bottom: none;
+    padding: 3rem 0 2.5rem;
+    box-shadow: inset 0 -4px 0 rgba(255,255,255,0.1);
+}
+
+section.page-title-section--imagen h1,
+section.page-title-section--imagen .subtitle {
+    color: #fff !important;
+}
+
+section.page-title-section--imagen .text-rojo {
+    color: var(--oro) !important;
+}
+
+section.page-title-section--imagen .breadcrumb-item,
+section.page-title-section--imagen .breadcrumb-item a {
+    color: rgba(255,255,255,0.80) !important;
+    text-decoration: none;
+}
+
+section.page-title-section--imagen .breadcrumb-item.active {
+    color: rgba(255,255,255,0.60) !important;
+}
+
+section.page-title-section--imagen .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255,255,255,0.45);
+}
+
+section.page-title-section--imagen .stat-pill {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border-color: rgba(255,255,255,0.30);
+    backdrop-filter: blur(8px);
+}
+
+section.page-title-section--imagen .badge-live {
+    box-shadow: 0 4px 16px rgba(239,68,68,0.5);
+}
+
+/* ── Sección de deportes destacados (index.html) ──────────── */
+.deportes-section {
+    padding: 4rem 0;
+    background: var(--oscuro-deep);
+    position: relative;
+    overflow: hidden;
+}
+
+.deportes-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(217,30,24,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.deportes-section .seccion-subtitulo {
+    color: rgba(255,255,255,0.55);
+}
+
+.deportes-section .divider-rojo {
+    background: linear-gradient(90deg, var(--rojo-peru), transparent);
+}
+
+/* ── Tarjeta de deporte individual ───────────────────────── */
+.deporte-card {
+    position: relative;
+    height: 300px;
+    border-radius: var(--radio-lg);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--oscuro-card) center / cover no-repeat;
+    /* GPU-safe */
+    will-change: transform;
+    transition:
+        transform  0.40s cubic-bezier(0.25, 0.8, 0.25, 1),
+        box-shadow 0.40s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: var(--sombra-md);
+    isolation: isolate;
+}
+
+.deporte-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 32px 64px rgba(0,0,0,0.35),
+        0 8px 24px rgba(217,30,24,0.20);
+}
+
+/* Overlay degradado para legibilidad del texto */
+.deporte-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.90)  0%,
+        rgba(0,0,0,0.35) 55%,
+        rgba(0,0,0,0.10) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem 1.5rem;
+    transition: background 0.40s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.deporte-card:hover .deporte-card-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(180,0,0,0.88) 0%,
+        rgba(0,0,0,0.45)   55%,
+        rgba(0,0,0,0.10)  100%
+    );
+}
+
+.deporte-card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    transition: transform 0.40s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.deporte-card:hover .deporte-card-icon {
+    transform: scale(1.15) translateY(-4px);
+}
+
+.deporte-card-titulo {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 0.25rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.deporte-card-sub {
+    font-size: 0.80rem;
+    color: rgba(255,255,255,0.70);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* Shine hover effect en tarjetas de deporte */
+.deporte-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255,255,255,0.06) 40%,
+        rgba(255,255,255,0.20) 50%,
+        rgba(255,255,255,0.06) 60%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    z-index: 1;
+    pointer-events: none;
+    transition: left 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.deporte-card:hover::after { left: 160%; }
+
+/* ── Footer con watermark SVG olímpico ────────────────────── */
+.footer-olimpico {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-watermark {
+    position: absolute;
+    bottom: -20px;
+    right: -30px;
+    width: 280px;
+    height: auto;
+    opacity: 0.04;
+    pointer-events: none;
+    filter: invert(1);
+    user-select: none;
+}
+
+/* ── Responsive: imágenes de sección ──────────────────────── */
+@media (max-width: 768px) {
+    .deporte-card    { height: 240px; }
+    .hero-index      { padding: 5rem 0 4rem; }
+
+    section.page-title-section--imagen {
+        padding: 2rem 0 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .deporte-card     { height: 200px; }
+    .deportes-section { padding: 2.5rem 0; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   § 21 — FILTRADO DINÁMICO Y MODAL DE ATLETAS (atletas.html)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Estilos de la Fila Cliqueable */
+.tabla-atletas tbody tr.fila-atleta {
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.tabla-atletas tbody tr.fila-atleta:hover {
+    background-color: rgba(217, 30, 24, 0.04) !important;
+    transform: translateY(-1px);
+}
+
+/* Badge de Delegación */
+.badge-delegacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: rgba(71, 85, 105, 0.08);
+    color: #334155;
+    border: 1px solid rgba(71, 85, 105, 0.15);
+}
+
+/* Modal Overlay con Blur del Fondo */
+.atleta-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.atleta-modal-overlay.show {
+    opacity: 1;
+}
+
+/* Contenido del Modal - Glassmorphism de Lujo */
+.atleta-modal-content {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: #1e293b;
+}
+
+.atleta-modal-overlay.show .atleta-modal-content {
+    transform: scale(1);
+}
+
+/* Botón de Cerrar Modal */
+.atleta-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: rgba(15, 23, 42, 0.05);
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+.atleta-modal-close:hover {
+    background: rgba(217, 30, 24, 0.1);
+    color: #D91E18;
+}
+
+/* Diseño de la Ficha del Atleta */
+.atleta-ficha {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabecera de la Ficha */
+.atleta-ficha-header {
+    background: linear-gradient(135deg, rgba(217, 30, 24, 0.1), rgba(163, 21, 17, 0.05));
+    padding: 2.5rem 1.5rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(217, 30, 24, 0.15);
+    position: relative;
+}
+
+/* Avatar / Foto del Atleta */
+.atleta-foto-container {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D91E18, #B9975B);
+    box-shadow: 0 8px 16px rgba(217, 30, 24, 0.2);
+    border: 3px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.atleta-ficha-nombre {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: #0f172a;
+}
+
+.atleta-ficha-documento {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Cuerpo de la Ficha */
+.atleta-ficha-body {
+    padding: 1.5rem;
+}
+
+/* Cuadrícula de Detalles */
+.atleta-detalles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.atleta-detalle-item {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    padding: 0.75rem;
+    border-radius: 10px;
+}
+
+.atleta-detalle-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.atleta-detalle-value {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Biografía / Resumen */
+.atleta-bio-section {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(226, 232, 240, 0.6);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.atleta-bio-titulo {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.atleta-bio-texto {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #334155;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Adaptabilidad para Móviles */
+@media (max-width: 576px) {
+    .atleta-modal-content {
+        width: 90%;
+    }
+    .atleta-detalles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

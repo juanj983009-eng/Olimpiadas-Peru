@@ -1,0 +1,14 @@
+# Carpetas de compilación de Maven
+Target/
+target/
+
+# Archivos de configuración de entorno local
+.env
+
+# Configuraciones de IDEs y editores
+.vscode/
+.idea/
+*.iml
+
+# Exclusión de herramientas de automatización y refactorización externa
+.github/
