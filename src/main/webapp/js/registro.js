@@ -250,7 +250,7 @@ async function manejarEnvio(evento) {
                     El atleta ha sido actualizado con exito. Redirigiendo al padron...
                 `);
                 setTimeout(() => {
-                    window.location.href = 'atletas.html';
+                    window.location.href = 'atletas';
                 }, 1500);
                 break;
 

@@ -163,7 +163,7 @@ function mostrarTablaVacia(tbody) {
             <td colspan="7" class="text-center py-5">
                 <i class="bi bi-person-slash" style="font-size: 3rem; color: #CBD5E1;"></i>
                 <p class="mt-3 text-muted">No hay atletas registrados aun.</p>
-                <a href="registro.html" class="btn-registro-mini">
+                <a href="registro" class="btn-registro-mini">
                     <i class="bi bi-person-plus-fill me-1"></i>Registrar el primero
                 </a>
             </td>
@@ -224,7 +224,7 @@ function escapeHtml(str) {
  * @param {number} id Identificador del atleta
  */
 window.prepararEdicion = function(id) {
-    window.location.href = `registro.html?id=${id}`;
+    window.location.href = `registro?id=${id}`;
 };
 
 /**
