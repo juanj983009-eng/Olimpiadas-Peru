@@ -1,0 +1,18 @@
+{
+  "name": "Olimpiadas PERU 2026",
+  "short_name": "Olimpiadas PE",
+  "description": "Sistema oficial de gestión del cronograma, atletas y medallero – Lima 2026.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#CC1F26",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

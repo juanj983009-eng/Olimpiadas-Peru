@@ -1,6 +1,6 @@
 package com.olimpiadas.dao;
 
-import com.olimpiadas.model.Medallero;
+import com.olimpiadas.dto.MedalleroResponseDTO;
 import java.util.List;
 
 /**
@@ -9,9 +9,17 @@ import java.util.List;
 public interface MedalleroDAO {
 
     /**
-     * Obtiene el listado completo del medallero ordenado por medallas de oro, plata y bronce.
+     * Obtiene el listado completo del medallero en tiempo real calculado por la vista.
      *
-     * @return List de Medallero.
+     * @return List de MedalleroResponseDTO.
      */
-    List<Medallero> obtenerMedallero();
+    List<MedalleroResponseDTO> obtenerMedallero();
+
+    /**
+     * Obtiene el ranking oficial de medallas por delegación mediante agregación analítica.
+     *
+     * @return List de MedalleroDTO.
+     * @throws java.sql.SQLException si ocurre un error en la base de datos.
+     */
+    List<com.olimpiadas.dto.MedalleroDTO> obtenerRankingOficial() throws java.sql.SQLException;
 }

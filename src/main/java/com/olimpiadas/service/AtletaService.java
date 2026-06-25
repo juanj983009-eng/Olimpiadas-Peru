@@ -26,12 +26,16 @@ public interface AtletaService {
      */
     boolean existePorDocumento(String dniPasaporte);
 
+    List<AtletaResponseDTO> listarAtletas();
+
     /**
-     * Obtiene el listado de atletas formateado como objetos DTO.
+     * Obtiene el listado de atletas filtrados por disciplina y país, formateados como DTOs.
      *
+     * @param disciplina disciplina del atleta a filtrar.
+     * @param pais código del país del atleta a filtrar.
      * @return List de AtletaResponseDTO.
      */
-    List<AtletaResponseDTO> listarAtletas();
+    List<AtletaResponseDTO> listarAtletas(String disciplina, String pais);
 
     /**
      * Realiza la baja logica de un atleta.

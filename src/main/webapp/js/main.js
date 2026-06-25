@@ -5,17 +5,69 @@
 
 'use strict';
 
+const MAPEO_ISO = {
+    'PER': 'pe', 'USA': 'us', 'FRA': 'fr', 'CHN': 'cn', 'JPN': 'jp',
+    'BRA': 'br', 'ARG': 'ar', 'COL': 'co', 'CHI': 'cl', 'ECU': 'ec',
+    'BEL': 'be', 'DNK': 'dk', 'JAM': 'jm', 'MEX': 'mx', 'POL': 'pl',
+    'ZAF': 'za', 'SWE': 'se', 'CHE': 'ch', 'TUR': 'tr', 'URY': 'uy',
+    'EGY': 'eg', 'ESP': 'es', 'ETH': 'et', 'FIN': 'fi', 'GRE': 'gr',
+    'IND': 'in', 'ITA': 'it', 'GER': 'de', 'GBR': 'gb', 'AUS': 'au',
+    'BOL': 'bo', 'CAN': 'ca', 'VEN': 've', 'PAR': 'py', 'GTM': 'gt',
+    'CUB': 'cu', 'CRC': 'cr', 'PAN': 'pa', 'SLV': 'sv', 'HND': 'hn'
+};
+
+function obtenerUrlBandera(codigoIso3, esGrande = false) {
+    if (!codigoIso3) return 'https://flagcdn.com/16x12/un.png'; // Fallback ONU global directo del CDN
+    
+    const limpio = codigoIso3.toUpperCase().trim();
+    const iso2 = MAPEO_ISO[limpio] || limpio.substring(0, 2).toLowerCase();
+    
+    const dimension = esGrande ? 'w40' : '16x12';
+    return `https://flagcdn.com/${dimension}/${iso2}.png`;
+}
+
 const URL_BASE = window.location.origin + window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/'));
 const API_ATLETAS_URL = `${URL_BASE}/api/atletas`;
-
-const DELEGACIONES = ['Perú', 'Colombia', 'Brasil', 'Argentina', 'Chile', 'Ecuador'];
 
 let listaAtletas = [];
 
 document.addEventListener('DOMContentLoaded', () => {
+    cargarFiltroPaises();
     inicializarEventos();
     cargarAtletas();
+
+    const container = document.getElementById('contenedor-disciplinas');
+    if (container) {
+        inicializarComponenteDisciplinas(container);
+    }
+
+    if (document.getElementById('contador-disciplinas')) {
+        actualizarMetricasBanner();
+    }
 });
+
+async function cargarFiltroPaises() {
+    const filtroDelegacion = document.getElementById('filtro-delegacion');
+    if (!filtroDelegacion) return;
+
+    try {
+        const respuesta = await fetch(`${URL_BASE}/api/paises`);
+        if (!respuesta.ok) {
+            throw new Error(`HTTP ${respuesta.status}`);
+        }
+        const paises = await respuesta.json();
+        
+        filtroDelegacion.innerHTML = '<option value="">Todas las delegaciones</option>';
+        paises.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.codigoIso;
+            opt.textContent = p.nombre;
+            filtroDelegacion.appendChild(opt);
+        });
+    } catch (error) {
+        console.error('[main.js] Error al cargar paises para el filtro:', error);
+    }
+}
 
 function inicializarEventos() {
     const buscador = document.getElementById('buscador-nombre');
@@ -81,7 +133,7 @@ function inicializarEventos() {
     }
 }
 
-async function cargarAtletas() {
+async function cargarAtletas(valorDisciplina = '', valorPais = '') {
     const tbody         = document.getElementById('tbody-atletas');
     const contadorBadge = document.getElementById('contador-atletas');
     const contadorHeader = document.getElementById('contador-badge-2');
@@ -90,7 +142,8 @@ async function cargarAtletas() {
     mostrarSpinner(tbody);
 
     try {
-        const respuesta = await fetch(API_ATLETAS_URL, {
+        const url = `${window.location.origin}/api/atletas?disciplina=${encodeURIComponent(valorDisciplina)}&pais=${encodeURIComponent(valorPais)}`;
+        const respuesta = await fetch(url, {
             method:  'GET',
             headers: { 'Accept': 'application/json' }
         });
@@ -102,22 +155,29 @@ async function cargarAtletas() {
         const data = await respuesta.json();
 
         listaAtletas = data.map(a => {
-            const delegacion = a.delegacion || DELEGACIONES[a.id % DELEGACIONES.length];
-            const bio = generarBiografia(a.nombres, a.apellidos, a.disciplina, a.categoria, delegacion);
+            const bio = generarBiografia(a.nombres, a.apellidos, a.disciplina, a.categoria, a.paisCodigo);
             return {
                 ...a,
-                delegacion,
                 bio
             };
         });
 
-        if (contadorBadge) contadorBadge.textContent = listaAtletas.length;
-        if (contadorHeader) contadorHeader.textContent = listaAtletas.length;
+        const query = normalizarTexto(document.getElementById('buscador-nombre')?.value);
+        const filtradosFinal = query
+            ? listaAtletas.filter(a => 
+                normalizarTexto(a.nombres).includes(query) ||
+                normalizarTexto(a.apellidos).includes(query) ||
+                normalizarTexto(a.dni).includes(query)
+              )
+            : listaAtletas;
 
-        if (listaAtletas.length === 0) {
+        if (contadorBadge) contadorBadge.textContent = filtradosFinal.length;
+        if (contadorHeader) contadorHeader.textContent = filtradosFinal.length;
+
+        if (filtradosFinal.length === 0) {
             mostrarTablaVacia(tbody);
         } else {
-            renderTabla(tbody, listaAtletas);
+            renderTabla(tbody, filtradosFinal);
         }
 
     } catch (err) {
@@ -152,7 +212,7 @@ async function confirmarYEliminarAtleta(id) {
     }
 }
 
-function generarBiografia(nombres, apellidos, disciplina, categoria, delegacion) {
+function generarBiografia(nombres, apellidos, disciplina, categoria, paisCodigo) {
     const descripciones = {
         atletismo: 'en las pistas de velocidad, destacando por su tecnica impecable y gran explosividad en cada zancada',
         natacion: 'en la piscina olimpica, sobresaliendo por su excelente capacidad de resistencia aerobica y potencia de patada',
@@ -165,7 +225,7 @@ function generarBiografia(nombres, apellidos, disciplina, categoria, delegacion)
     const disciplinaDesc = descripciones[disciplina] || 'en su disciplina deportiva, representando con orgullo sus colores institucionales';
     const categoriaLabel = categoria === 'juvenil' ? 'Promesa Juvenil' : categoria === 'masters' ? 'Deportista Consagrado (Master)' : 'Atleta de Elite (Mayores)';
 
-    return `${nombres} ${apellidos} es un atleta representante de la delegacion de ${delegacion}. Reconocido como una ${categoriaLabel}, compite activamente ${disciplinaDesc}. Su constancia en los entrenamientos diarios y su gran rendimiento competitivo lo posicionan como un claro referente en estas olimpiadas.`;
+    return `${nombres} ${apellidos} es un atleta representante de la delegacion de ${paisCodigo}. Reconocido como una ${categoriaLabel}, compite activamente ${disciplinaDesc}. Su constancia en los entrenamientos diarios y su gran rendimiento competitivo lo posicionan como un claro referente en estas olimpiadas.`;
 }
 
 function renderTabla(tbody, atletas) {
@@ -223,7 +283,14 @@ function renderTabla(tbody, atletas) {
                 </div>
             </td>
             <td>
-                <span class="badge-delegacion">${escapeHtml(a.delegacion)}</span>
+                <div class="d-flex align-items-center gap-2">
+                    <img src="${obtenerUrlBandera(a.paisCodigo)}"
+                         width="16"
+                         height="12"
+                         alt="Bandera de ${escapeHtml(a.paisCodigo)}"
+                         onerror="this.onerror=null; this.src='https://flagcdn.com/16x12/un.png';">
+                    <span class="badge-delegacion">${escapeHtml(a.paisCodigo)}</span>
+                </div>
             </td>
             <td>
                 <span class="badge-disciplina">
@@ -257,39 +324,9 @@ function renderTabla(tbody, atletas) {
 }
 
 function filtrarAtletas() {
-    const query = normalizarTexto(document.getElementById('buscador-nombre')?.value);
     const disciplinaFiltro = document.getElementById('filtro-disciplina')?.value || '';
     const delegacionFiltro = document.getElementById('filtro-delegacion')?.value || '';
-
-    const filas = document.querySelectorAll('#tbody-atletas tr.fila-atleta');
-    let contadorVisibles = 0;
-
-    filas.forEach(fila => {
-        const id = parseInt(fila.getAttribute('data-id'), 10);
-        const atleta = listaAtletas.find(a => a.id === id);
-
-        if (!atleta) return;
-
-        const coincideBusqueda = 
-            normalizarTexto(atleta.nombres).includes(query) ||
-            normalizarTexto(atleta.apellidos).includes(query) ||
-            normalizarTexto(atleta.dni).includes(query);
-
-        const coincideDisciplina = !disciplinaFiltro || atleta.disciplina === disciplinaFiltro;
-        const coincideDelegacion = !delegacionFiltro || atleta.delegacion.includes(delegacionFiltro);
-
-        if (coincideBusqueda && coincideDisciplina && coincideDelegacion) {
-            fila.style.display = '';
-            contadorVisibles++;
-        } else {
-            fila.style.display = 'none';
-        }
-    });
-
-    const contadorBadge = document.getElementById('contador-atletas');
-    const contadorHeader = document.getElementById('contador-badge-2');
-    if (contadorBadge) contadorBadge.textContent = contadorVisibles;
-    if (contadorHeader) contadorHeader.textContent = contadorVisibles;
+    cargarAtletas(disciplinaFiltro, delegacionFiltro);
 }
 
 function normalizarTexto(txt) {
@@ -326,8 +363,8 @@ function abrirModalAtleta(idAtleta) {
 
     modalBody.innerHTML = `
         <div class="atleta-ficha">
-            <div class="atleta-ficha-header">
-                <div class="atleta-foto-container">
+            <div class="modal-atleta-header">
+                <div class="avatar-atleta-circular">
                     <span>${iniciales}</span>
                 </div>
                 <h3 class="atleta-ficha-nombre">${escapeHtml(atleta.nombres)} ${escapeHtml(atleta.apellidos)}</h3>
@@ -336,29 +373,29 @@ function abrirModalAtleta(idAtleta) {
                 </div>
             </div>
             <div class="atleta-ficha-body">
-                <div class="atleta-detalles-grid">
-                    <div class="atleta-detalle-item">
-                        <div class="atleta-detalle-label">Delegación</div>
-                        <div class="atleta-detalle-value">${escapeHtml(atleta.delegacion)}</div>
+                <div class="data-grid-atleta">
+                    <div class="data-card-item">
+                        <div class="data-card-label">Delegación</div>
+                        <div class="data-card-value">${escapeHtml(atleta.paisCodigo)}</div>
                     </div>
-                    <div class="atleta-detalle-item">
-                        <div class="atleta-detalle-label">Disciplina</div>
-                        <div class="atleta-detalle-value">${labelDisciplina[atleta.disciplina] || atleta.disciplina}</div>
+                    <div class="data-card-item">
+                        <div class="data-card-label">Disciplina</div>
+                        <div class="data-card-value">${labelDisciplina[atleta.disciplina] || atleta.disciplina}</div>
                     </div>
-                    <div class="atleta-detalle-item">
-                        <div class="atleta-detalle-label">Categoría</div>
-                        <div class="atleta-detalle-value">${labelCategoria[atleta.categoria] || atleta.categoria}</div>
+                    <div class="data-card-item">
+                        <div class="data-card-label">Categoría</div>
+                        <div class="data-card-value">${labelCategoria[atleta.categoria] || atleta.categoria}</div>
                     </div>
-                    <div class="atleta-detalle-item">
-                        <div class="atleta-detalle-label">ID Registro</div>
-                        <div class="atleta-detalle-value">
+                    <div class="data-card-item">
+                        <div class="data-card-label">ID Registro</div>
+                        <div class="data-card-value">
                             <span class="badge-id">#${atleta.id}</span>
                         </div>
                     </div>
                 </div>
-                <div class="atleta-bio-section">
-                    <div class="atleta-bio-titulo">
-                        <i class="bi bi-file-person-fill text-rojo"></i> Resumen del Perfil
+                <div class="profile-summary-box">
+                    <div class="profile-summary-title">
+                        <i class="bi bi-file-person-fill"></i> Resumen del Perfil
                     </div>
                     <p class="atleta-bio-texto">"${escapeHtml(atleta.bio)}"</p>
                 </div>
@@ -458,3 +495,116 @@ window.prepararEdicion = function(id) {
 window.confirmarEliminacion = function(id) {
     confirmarYEliminarAtleta(id);
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// COMPONENTE DINÁMICO DE TARJETAS EXPANDIBLES (EXPANDABLE CARDS)
+// ─────────────────────────────────────────────────────────────────────────────
+
+const DATA_DISCIPLINAS = [
+    {
+        id: 1,
+        nombre: 'Atletismo',
+        detalles: '100m · 400m · Maratón · Saltos',
+        imagen: 'assets/img/deportes/atletismo.jpg',
+        icono: 'bi-activity'
+    },
+    {
+        id: 2,
+        nombre: 'Natación',
+        detalles: 'Libre · Mariposa · Relevos · Fondo',
+        imagen: 'assets/img/deportes/natacion.jpg',
+        icono: 'bi-water'
+    },
+    {
+        id: 3,
+        nombre: 'Vóley',
+        detalles: 'Indoor · Playa · Mixto',
+        imagen: 'assets/img/deportes/voley.jpg',
+        icono: 'bi-dribbble'
+    },
+    {
+        id: 4,
+        nombre: 'Ciclismo',
+        detalles: 'Pista · Ruta · BMX · Montaña',
+        imagen: 'assets/img/deportes/ciclismo.jpg',
+        icono: 'bi-bicycle'
+    },
+    {
+        id: 5,
+        nombre: 'Judo',
+        detalles: 'Katas · Combate Libre · Equipos',
+        imagen: 'assets/img/deportes/judo.jpg',
+        icono: 'bi-award'
+    }
+];
+
+function inicializarComponenteDisciplinas(container) {
+    if (!container) return;
+
+    // Renderizar tarjetas iniciales (solo clase base .card-expandible)
+    container.innerHTML = DATA_DISCIPLINAS.map(item => {
+        return `
+            <article class="card-expandible" data-id="${item.id}" aria-label="Disciplina ${item.nombre}">
+                <img src="${item.imagen}" class="card-bg-img" alt="" loading="lazy">
+                <div class="card-content-wrapper">
+                    <i class="bi ${item.icono} deporte-card-icon" aria-hidden="true"></i>
+                    <h3 class="deporte-card-titulo">${item.nombre}</h3>
+                    <p class="card-detalles deporte-card-sub">${item.detalles}</p>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    // Event Delegation para controlar estados de expansión en móvil
+    container.addEventListener('click', (e) => {
+        // Media query de control para proteger el flujo de escritorio
+        if (window.matchMedia('(min-width: 768px)').matches) return;
+
+        const card = e.target.closest('.card-expandible');
+        if (!card) return;
+
+        const allCards = container.querySelectorAll('.card-expandible');
+        allCards.forEach(c => {
+            if (c === card) {
+                c.style.flexGrow = "12";
+                c.querySelector('.card-detalles')?.classList.remove('d-none');
+            } else {
+                c.style.flexGrow = "1";
+                c.querySelector('.card-detalles')?.classList.add('d-none');
+            }
+        });
+    });
+}
+
+async function actualizarMetricasBanner() {
+    try {
+        const respuesta = await fetch(`${window.location.origin}/api/competencias?action=banner-metrics`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+
+        const datos = await respuesta.json();
+        const formatNum = (num) => new Intl.NumberFormat('es-PE').format(num || 0);
+
+        const elDisciplinas = document.getElementById('contador-disciplinas');
+        if (elDisciplinas) {
+            elDisciplinas.innerHTML = `<i class="bi bi-lightning-fill" aria-hidden="true"></i>${formatNum(datos.disciplinas)} Disciplinas`;
+            elDisciplinas.setAttribute('aria-label', `${datos.disciplinas} disciplinas deportivas`);
+        }
+
+        const elAtletas = document.getElementById('contador-atletas');
+        if (elAtletas) {
+            elAtletas.innerHTML = `<i class="bi bi-people-fill" aria-hidden="true"></i>${formatNum(datos.atletas)} Atletas`;
+            elAtletas.setAttribute('aria-label', `${datos.atletas} atletas participantes`);
+        }
+
+        const elPaises = document.getElementById('contador-paises');
+        if (elPaises) {
+            elPaises.innerHTML = `<i class="bi bi-globe-americas" aria-hidden="true"></i>${formatNum(datos.paises)} Países`;
+            elPaises.setAttribute('aria-label', `${datos.paises} países participantes`);
+        }
+    } catch (err) {
+        console.error('[main.js] Error al cargar metricas del banner:', err);
+    }
+}

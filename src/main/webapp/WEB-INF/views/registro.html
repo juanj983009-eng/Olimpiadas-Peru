@@ -10,8 +10,15 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Animate.css v4.1.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Hover.css v2.3.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css"/>
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/proyecto.css">
+    <!-- Web App Manifest (icono de trofeo para notificaciones del navegador y PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/icon-512.png">
 </head>
 <body>
 
@@ -190,21 +197,15 @@
                                                 <tbody>
                                                     <tr>
                                                         <td headers="th-delegacion">
-                                                            <label for="delegacion" class="visually-hidden">Selecciona una delegación (país)</label>
-                                                            <select id="delegacion"
-                                                                    name="delegacion"
-                                                                    class="form-select form-select-olimpica border-0 shadow-none"
-                                                                    aria-required="true"
-                                                                    required>
-                                                                <option value="" disabled selected>Seleccionar…</option>
-                                                                <option value="Argentina">Argentina</option>
-                                                                <option value="Brasil">Brasil</option>
-                                                                <option value="Chile">Chile</option>
-                                                                <option value="Colombia">Colombia</option>
-                                                                <option value="Ecuador">Ecuador</option>
-                                                                <option value="Perú">Perú</option>
-                                                            </select>
-                                                        </td>
+                                                             <label for="paisCodigo" class="visually-hidden">Selecciona una delegación (país)</label>
+                                                             <select id="paisCodigo"
+                                                                     name="paisCodigo"
+                                                                     class="form-select form-select-olimpica border-0 shadow-none"
+                                                                     aria-required="true"
+                                                                     required>
+                                                                 <option value="">Cargando países...</option>
+                                                             </select>
+                                                         </td>
                                                         <td headers="th-disciplina">
                                                             <label for="disciplina" class="visually-hidden">Selecciona una disciplina deportiva</label>
                                                             <select id="disciplina"

@@ -24,12 +24,16 @@ public interface AtletaDAO {
      */
     boolean existePorDocumento(String dniPasaporte);
 
-    /**
-     * Lista todos los atletas activos ordenados por fecha de registro descendente.
-     *
-     * @return List de atletas activos.
-     */
     List<Atleta> listar();
+
+    /**
+     * Lista todos los atletas activos aplicando filtros de disciplina y país.
+     *
+     * @param disciplina nombre de la disciplina a filtrar.
+     * @param pais código del país a filtrar.
+     * @return List de atletas que cumplen con los criterios.
+     */
+    List<Atleta> listar(String disciplina, String pais);
 
     /**
      * Realiza una eliminacion logica (Soft Delete) de un atleta.

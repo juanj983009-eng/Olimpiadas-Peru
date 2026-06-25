@@ -5,19 +5,59 @@
 
 'use strict';
 
+const MAPEO_ISO = {
+    'PER': 'pe', 'USA': 'us', 'FRA': 'fr', 'CHN': 'cn', 'JPN': 'jp',
+    'BRA': 'br', 'ARG': 'ar', 'COL': 'co', 'CHI': 'cl', 'ECU': 'ec',
+    'BEL': 'be', 'DNK': 'dk', 'JAM': 'jm', 'MEX': 'mx', 'POL': 'pl',
+    'ZAF': 'za', 'SWE': 'se', 'CHE': 'ch', 'TUR': 'tr', 'URY': 'uy',
+    'EGY': 'eg', 'ESP': 'es', 'ETH': 'et', 'FIN': 'fi', 'GRE': 'gr',
+    'IND': 'in', 'ITA': 'it', 'GER': 'de', 'GBR': 'gb', 'AUS': 'au',
+    'BOL': 'bo', 'CAN': 'ca', 'VEN': 've', 'PAR': 'py', 'GTM': 'gt',
+    'CUB': 'cu', 'CRC': 'cr', 'PAN': 'pa', 'SLV': 'sv', 'HND': 'hn'
+};
+
+function obtenerUrlBandera(codigoIso3, esGrande = false) {
+    if (!codigoIso3) return 'https://flagcdn.com/16x12/un.png'; // Fallback ONU global directo del CDN
+    
+    const limpio = codigoIso3.toUpperCase().trim();
+    const iso2 = MAPEO_ISO[limpio] || limpio.substring(0, 2).toLowerCase();
+    
+    const dimension = esGrande ? 'w40' : '16x12';
+    return `https://flagcdn.com/${dimension}/${iso2}.png`;
+}
+
 /**
- * Endpoint del Servlet de atletas.
+ * Endpoint del Servlet de atletas resuelto dinamicamente segun el origen del navegador.
  */
-const API_ATLETAS_URL = 'http://localhost:8081/api/atletas';
+const API_ATLETAS_URL = `${window.location.origin}/api/atletas`;
 
 document.addEventListener('DOMContentLoaded', () => {
+    inicializarEventos();
     cargarAtletas();
 });
+
+function inicializarEventos() {
+    const filtroDisciplina = document.getElementById('filtro-disciplina');
+    if (filtroDisciplina) {
+        filtroDisciplina.addEventListener('change', filtrarAtletas);
+    }
+
+    const filtroDelegacion = document.getElementById('filtro-delegacion');
+    if (filtroDelegacion) {
+        filtroDelegacion.addEventListener('change', filtrarAtletas);
+    }
+}
+
+function filtrarAtletas() {
+    const valorDisciplina = document.getElementById('filtro-disciplina')?.value || '';
+    const valorPais = document.getElementById('filtro-delegacion')?.value || '';
+    cargarAtletas(valorDisciplina, valorPais);
+}
 
 /**
  * Realiza la peticion GET para obtener atletas y delega el renderizado.
  */
-async function cargarAtletas() {
+async function cargarAtletas(valorDisciplina = '', valorPais = '') {
     const tbody         = document.getElementById('tbody-atletas');
     const contadorBadge = document.getElementById('contador-atletas');
     const zonaError     = document.getElementById('zona-error');
@@ -25,7 +65,8 @@ async function cargarAtletas() {
     mostrarSpinner(tbody);
 
     try {
-        const respuesta = await fetch(API_ATLETAS_URL, {
+        const url = `${window.location.origin}/api/atletas?disciplina=${encodeURIComponent(valorDisciplina)}&pais=${encodeURIComponent(valorPais)}`;
+        const respuesta = await fetch(url, {
             method:  'GET',
             headers: { 'Accept': 'application/json' }
         });
@@ -98,7 +139,7 @@ function renderTabla(tbody, atletas) {
         }
 
         return `
-        <tr class="fila-atleta animate-row" style="animation-delay: ${index * 60}ms">
+        <tr class="fila-atleta animate__animated animate__fadeInUp" style="animation-delay: ${index * 40}ms; animation-fill-mode: both;">
             <td class="text-center">
                 <span class="badge-id">#${a.id}</span>
             </td>
@@ -112,7 +153,14 @@ function renderTabla(tbody, atletas) {
                 </div>
             </td>
             <td>
-                <span class="badge-delegacion">${escapeHtml(a.delegacion || '')}</span>
+                <div class="d-flex align-items-center gap-2">
+                    <img src="${obtenerUrlBandera(a.paisCodigo)}"
+                         width="16"
+                         height="12"
+                         alt="Bandera de ${escapeHtml(a.paisCodigo)}"
+                         onerror="this.onerror=null; this.src='https://flagcdn.com/16x12/un.png';">
+                    <span class="badge-delegacion">${escapeHtml(a.paisCodigo)}</span>
+                </div>
             </td>
             <td>
                 <span class="badge-disciplina">
@@ -125,10 +173,10 @@ function renderTabla(tbody, atletas) {
             <td class="text-center text-muted small">${fechaFormateada}</td>
             <td>
                 <div class="d-flex justify-content-center gap-2">
-                    <button class="btn btn-sm btn-outline-primary btn-editar" onclick="prepararEdicion(${a.id})">
+                    <button class="btn btn-sm btn-outline-primary btn-editar hvr-grow-shadow" onclick="prepararEdicion(${a.id})">
                         <i class="bi bi-pencil-fill me-1"></i>Editar
                     </button>
-                    <button class="btn btn-sm btn-outline-danger btn-eliminar" onclick="confirmarEliminacion(${a.id})">
+                    <button class="btn btn-sm btn-outline-danger btn-eliminar hvr-grow-shadow" onclick="confirmarEliminacion(${a.id})">
                         <i class="bi bi-trash-fill me-1"></i>Eliminar
                     </button>
                 </div>
@@ -182,7 +230,7 @@ function mostrarError(tbody, zonaError, mensaje) {
             <td colspan="7" class="text-center py-4 text-danger">
                 <i class="bi bi-x-circle-fill" style="font-size:2rem;"></i>
                 <p class="mt-2 mb-0"><strong>No se pudo conectar con el servidor.</strong></p>
-                <p class="text-muted small">Verifique que Tomcat este corriendo en el puerto 8081.</p>
+                <p class="text-muted small">Verifique que Tomcat este corriendo.</p>
             </td>
         </tr>`;
 

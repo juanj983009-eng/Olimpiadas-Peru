@@ -1,7 +1,6 @@
 package com.olimpiadas.service;
 
 import com.olimpiadas.dao.AtletaDAO;
-import com.olimpiadas.dao.AtletaDAOImpl;
 import com.olimpiadas.dto.AtletaRequestDTO;
 import com.olimpiadas.dto.AtletaResponseDTO;
 import com.olimpiadas.model.Atleta;
@@ -24,10 +23,12 @@ public class AtletaServiceImpl implements AtletaService {
     private static final Logger logger = LoggerFactory.getLogger(AtletaServiceImpl.class);
     private final AtletaDAO atletaDAO;
 
-    public AtletaServiceImpl() {
-        this.atletaDAO = new AtletaDAOImpl();
-    }
-
+    /**
+     * Constructor parametrizado que inyecta la implementacion de persistencia.
+     * Cumple con el principio de Inversion de Dependencias (SOLID D).
+     *
+     * @param atletaDAO abstraccion del acceso a datos para atletas.
+     */
     public AtletaServiceImpl(AtletaDAO atletaDAO) {
         this.atletaDAO = atletaDAO;
     }
@@ -37,24 +38,22 @@ public class AtletaServiceImpl implements AtletaService {
         logger.info("[AtletaServiceImpl] Iniciando registro de atleta: {} {}", dto.nombres(), dto.apellidos());
 
         String documento = dto.documento() != null ? dto.documento().strip() : "";
-        String delegacion = dto.delegacion() != null ? dto.delegacion().strip() : "";
+        String paisCodigo = dto.paisCodigo() != null ? dto.paisCodigo().strip() : "";
 
-        if (delegacion.equalsIgnoreCase("Perú")) {
+        if (paisCodigo.equalsIgnoreCase("PER")) {
             if (!documento.matches("^[0-9]{8}$")) {
                 logger.warn("[AtletaServiceImpl] DNI invalido para delegacion Peru: {}", documento);
                 throw new ValidacionNegocioException("El DNI para la delegacion de Peru debe contener exactamente 8 digitos numericos.");
             }
         } else {
             if (!documento.matches("^[a-zA-Z0-9]{1,15}$")) {
-                logger.warn("[AtletaServiceImpl] Pasaporte invalido para delegacion {}: {}", delegacion, documento);
+                logger.warn("[AtletaServiceImpl] Pasaporte invalido para delegacion {}: {}", paisCodigo, documento);
                 throw new ValidacionNegocioException("El pasaporte para delegaciones internacionales debe ser alfanumerico y tener un maximo de 15 caracteres.");
             }
         }
 
-        if (atletaDAO.existePorDocumento(documento)) {
-            logger.warn("[AtletaServiceImpl] El documento ya esta registrado: {}", documento);
-            throw new ValidacionNegocioException("El documento '" + documento + "' ya esta registrado.");
-        }
+        // Se elimina la verificación previa existePorDocumento para evitar condiciones de carrera (TOCTOU).
+        // Se confía en la restricción UNIQUE de la base de datos controlada desde la capa DAO.
 
         Atleta atleta = new Atleta(
             dto.nombres().strip(),
@@ -62,7 +61,7 @@ public class AtletaServiceImpl implements AtletaService {
             dto.disciplina().strip(),
             dto.categoria().strip(),
             documento,
-            delegacion
+            paisCodigo
         );
 
         boolean exito = atletaDAO.registrar(atleta);
@@ -86,6 +85,14 @@ public class AtletaServiceImpl implements AtletaService {
     public List<AtletaResponseDTO> listarAtletas() {
         logger.info("[AtletaServiceImpl] Obteniendo listado de atletas.");
         return atletaDAO.listar().stream()
+                .map(AtletaMapper::toResponseDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<AtletaResponseDTO> listarAtletas(String disciplina, String pais) {
+        logger.info("[AtletaServiceImpl] Obteniendo listado de atletas con filtros: {} / {}", disciplina, pais);
+        return atletaDAO.listar(disciplina, pais).stream()
                 .map(AtletaMapper::toResponseDTO)
                 .collect(Collectors.toList());
     }
@@ -129,22 +136,20 @@ public class AtletaServiceImpl implements AtletaService {
         }
 
         String documento = dto.documento() != null ? dto.documento().strip() : "";
-        String delegacion = dto.delegacion() != null ? dto.delegacion().strip() : "";
+        String paisCodigo = dto.paisCodigo() != null ? dto.paisCodigo().strip() : "";
 
-        // Validaciones defensivas de Regex
-        if (delegacion.equalsIgnoreCase("Perú")) {
+        if (paisCodigo.equalsIgnoreCase("PER")) {
             if (!documento.matches("^[0-9]{8}$")) {
                 logger.warn("[AtletaServiceImpl] DNI invalido para actualizacion: {}", documento);
                 throw new ValidacionNegocioException("El DNI para la delegacion de Peru debe contener exactamente 8 digitos numericos.");
             }
         } else {
             if (!documento.matches("^[a-zA-Z0-9]{1,15}$")) {
-                logger.warn("[AtletaServiceImpl] Pasaporte invalido para actualizacion {}: {}", delegacion, documento);
+                logger.warn("[AtletaServiceImpl] Pasaporte invalido para actualizacion {}: {}", paisCodigo, documento);
                 throw new ValidacionNegocioException("El pasaporte para delegaciones internacionales debe ser alfanumerico y tener un maximo de 15 caracteres.");
             }
         }
 
-        // Si el documento cambio, verificar que no este duplicado con otro atleta
         if (!existente.getDniPasaporte().equalsIgnoreCase(documento)) {
             if (atletaDAO.existePorDocumento(documento)) {
                 logger.warn("[AtletaServiceImpl] El nuevo documento ya esta registrado: {}", documento);
@@ -152,13 +157,12 @@ public class AtletaServiceImpl implements AtletaService {
             }
         }
 
-        // Mapear cambios
         existente.setNombres(dto.nombres().strip());
         existente.setApellidos(dto.apellidos().strip());
         existente.setDisciplina(dto.disciplina().strip());
         existente.setCategoria(dto.categoria().strip());
         existente.setDniPasaporte(documento);
-        existente.setDelegacion(delegacion);
+        existente.setPaisCodigo(paisCodigo);
 
         boolean exito = atletaDAO.actualizar(existente);
         if (exito) {

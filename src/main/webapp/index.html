@@ -16,9 +16,16 @@
     <!-- [SÍLABO_UTP] Semana 2: CRP (Critical Rendering Path - Preconexión de fuentes externas) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Animate.css v4.1.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Hover.css v2.3.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css"/>
     <!-- Estilos propios -->
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/proyecto.css">
+    <!-- Web App Manifest (icono de trofeo para notificaciones del navegador y PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/icon-512.png">
 </head>
 <body>
 
@@ -89,14 +96,14 @@
 
             <!-- Stats rápidas -->
             <div class="d-flex flex-wrap justify-content-center gap-3">
-                <span class="stat-pill" aria-label="41 disciplinas deportivas">
-                    <i class="bi bi-lightning-fill" aria-hidden="true"></i>41 Disciplinas
+                <span class="stat-pill" aria-label="Disciplinas deportivas" id="contador-disciplinas">
+                    <i class="bi bi-lightning-fill" aria-hidden="true"></i>0 Disciplinas
                 </span>
-                <span class="stat-pill" aria-label="15000 atletas participantes">
-                    <i class="bi bi-people-fill" aria-hidden="true"></i>15 000 Atletas
+                <span class="stat-pill" aria-label="Atletas participantes" id="contador-atletas">
+                    <i class="bi bi-people-fill" aria-hidden="true"></i>0 Atletas
                 </span>
-                <span class="stat-pill" aria-label="42 países participantes">
-                    <i class="bi bi-globe-americas" aria-hidden="true"></i>42 Países
+                <span class="stat-pill" aria-label="Países participantes" id="contador-paises">
+                    <i class="bi bi-globe-americas" aria-hidden="true"></i>0 Países
                 </span>
             </div>
         </div>
@@ -110,47 +117,8 @@
             </h2>
             <hr class="divider-rojo mb-5 mx-auto animate-in divider-rojo--corto">
 
-            <div class="row g-4">
-
-                <!-- Tarjeta Atletismo -->
-                <div class="col-md-4 animate-in animate-in-delay-1">
-                    <article class="deporte-card"
-                             style="background-image: url('assets/img/deportes/atletismo.jpg');"
-                             aria-label="Disciplina Atletismo">
-                        <div class="deporte-card-overlay">
-                            <i class="bi bi-activity deporte-card-icon" aria-hidden="true"></i>
-                            <h3 class="deporte-card-titulo">Atletismo</h3>
-                            <p class="deporte-card-sub">100m · 400m · Maratón · Saltos</p>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Tarjeta Natación -->
-                <div class="col-md-4 animate-in animate-in-delay-2">
-                    <article class="deporte-card"
-                             style="background-image: url('assets/img/deportes/natacion.jpg');"
-                             aria-label="Disciplina Natación">
-                        <div class="deporte-card-overlay">
-                            <i class="bi bi-water deporte-card-icon" aria-hidden="true"></i>
-                            <h3 class="deporte-card-titulo">Natación</h3>
-                            <p class="deporte-card-sub">Libre · Mariposa · Relevos · Fondo</p>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Tarjeta Vóley -->
-                <div class="col-md-4 animate-in animate-in-delay-3">
-                    <article class="deporte-card"
-                             style="background-image: url('assets/img/deportes/voley.jpg');"
-                             aria-label="Disciplina Vóley">
-                        <div class="deporte-card-overlay">
-                            <i class="bi bi-volleyball deporte-card-icon" aria-hidden="true"></i>
-                            <h3 class="deporte-card-titulo">Vóley</h3>
-                            <p class="deporte-card-sub">Indoor · Playa · Mixto</p>
-                        </div>
-                    </article>
-                </div>
-
+            <div id="contenedor-disciplinas" class="contenedor-expandible">
+                <!-- Se cargará dinámicamente -->
             </div>
         </div>
     </section>
@@ -242,5 +210,6 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

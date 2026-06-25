@@ -497,3 +497,416 @@ body {
     gap: 0.25rem;
     width: 100%;
 }
+
+/* ============================================================
+   § 8 — DISEÑO OLÍMPICO PREMIUM PARA EL CRONOGRAMA DE COMPETENCIAS
+   ============================================================ */
+
+.table {
+    border-collapse: separate !important;
+    border-spacing: 0 12px !important;
+    background-color: transparent;
+}
+
+.table tbody tr {
+    background-color: #ffffff !important;
+    border-radius: 8px;
+    transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.table tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.table tbody tr td {
+    border: none !important;
+}
+
+/* Evitar que border-collapse separate rompa el redondeado de los bordes del tr */
+.table tbody tr td:first-child {
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
+}
+
+.table tbody tr td:last-child {
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.badge-disciplina-solid {
+    display: inline-block;
+    padding: 0.4em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-disciplina-solid.atletismo {
+    background-color: #EF4444 !important;
+}
+
+.badge-disciplina-solid.natacion {
+    background-color: #0EA5E9 !important;
+}
+
+.badge-disciplina-solid.voley {
+    background-color: #F59E0B !important;
+}
+
+.badge-disciplina-solid.ciclismo {
+    background-color: #10B981 !important;
+}
+
+.badge-disciplina-solid.judo {
+    background-color: #8B5CF6 !important;
+}
+
+.badge-disciplina-solid.boxeo {
+    background-color: #374151 !important;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.status-indicator.finalizado {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+}
+
+.status-indicator.en-vivo {
+    background-color: #FEE2E2 !important;
+    color: #B91C1C !important;
+    position: relative;
+}
+
+.status-indicator.en-vivo::after {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #EF4444;
+    border-radius: 50%;
+    animation: pulse-border 1.2s infinite;
+}
+
+.status-indicator.programado {
+    background-color: #E2E8F0 !important;
+    color: #475569 !important;
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.podio-horizontal-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.podio-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 4px solid var(--metal-color, #CBD5E1);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.podio-item.oro {
+    --metal-color: #FFD700;
+}
+
+.podio-item.plata {
+    --metal-color: #C0C0C0;
+}
+
+.podio-item.bronce {
+    --metal-color: #CD7F32;
+}
+
+.flag-shadow {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    border-radius: 1px;
+}
+
+/* ============================================================
+   § 9 — ESTILOS DE SELECTORES PARA EL MODAL DE PODIO
+   ============================================================ */
+
+#modal-registrar-podio .form-select {
+    border-color: #E2E8F0 !important;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+#modal-registrar-podio .form-select:focus {
+    border-color: #CC1F26 !important;
+    box-shadow: 0 0 0 0.2rem rgba(204, 31, 38, 0.15) !important;
+    outline: 0;
+}
+
+/* ============================================================
+   § 10 — TARJETAS EXPANDIBLES DINÁMICAS (EXPANDABLE CARDS)
+   ============================================================ */
+
+.contenedor-expandible {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    height: 500px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media (min-width: 768px) {
+    .contenedor-expandible {
+        flex-direction: row;
+    }
+}
+
+.card-expandible {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transition: flex-grow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: flex-grow;
+}
+
+.card-expandible::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 40%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.card-content-wrapper {
+    position: relative;
+    z-index: 2;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    width: 100%;
+    color: #ffffff;
+}
+
+.card-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Mutación de Flex-Grow (Colapsado vs Expandido) */
+.card-expandible {
+    flex-grow: 1;
+}
+
+@media (min-width: 768px) {
+    /* Estado neutro inicial: Distribución equitativa y limpia */
+    .contenedor-expandible .card-expandible {
+        flex-grow: 1 !important;
+        transition: flex-grow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        will-change: flex-grow;
+    }
+
+    /* Ancla del Padre: Al entrar al contenedor, todas las tarjetas se contraen controladamente para evitar flickering */
+    .contenedor-expandible:hover .card-expandible {
+        flex-grow: 0.4 !important;
+    }
+
+    /* Expansión Extrema: La tarjeta en foco se expande de forma masiva absorbiendo el espacio */
+    .contenedor-expandible .card-expandible:hover {
+        flex-grow: 24 !important;
+    }
+
+    /* Coreografía de Contenido: Ocultar detalles en tarjetas inactivas y mostrarlos con delay en la activa */
+    .contenedor-expandible:hover .card-expandible .deporte-card-icon,
+    .contenedor-expandible:hover .card-expandible .card-detalles {
+        opacity: 0 !important;
+        transform: translateY(15px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .contenedor-expandible .card-expandible:hover .deporte-card-icon,
+    .contenedor-expandible .card-expandible:hover .card-detalles {
+        opacity: 1 !important;
+        transform: translateY(0);
+        transition: opacity 0.4s ease 0.25s, transform 0.4s ease 0.25s;
+    }
+
+    /* Escalamiento fluido de las cabeceras tipográficas */
+    .contenedor-expandible:hover .card-expandible .deporte-card-titulo {
+        font-size: 1.0rem;
+        transition: font-size 0.3s ease;
+    }
+    .contenedor-expandible .card-expandible:hover .deporte-card-titulo {
+        font-size: 2.0rem;
+        transition: font-size 0.3s ease;
+    }
+}
+
+/* Control de opacidad y visibilidad de detalles en móvil */
+.card-detalles {
+    opacity: 1;
+    margin-bottom: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   § 8 — BRAND-ALIGNED ATHLETE DETAIL MODAL REFACTORING
+   ──────────────────────────────────────────────────────────────
+   Estética Enterprise alineada a la paleta institucional
+   (Rojo Olímpico #CC1F26, Blanco y Acentos en Slate).
+   ══════════════════════════════════════════════════════════════ */
+
+.modal-atleta-header {
+    background: linear-gradient(135deg, #CC1F26 0%, #8E1216 100%);
+    padding: 30px 20px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    text-align: center;
+    position: relative;
+}
+
+.avatar-atleta-circular {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #CC1F26; /* Iniciales con el color de la marca */
+    margin: 0 auto -15px auto;
+}
+
+.data-grid-atleta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px;
+    background-color: #F8FAFC; /* Fondo sutil para la zona de contenido */
+}
+
+.data-card-item {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease;
+}
+
+.data-card-item:hover {
+    transform: translateY(-2px);
+    border-color: #CC1F26; /* Feedback visual sutil */
+}
+
+.data-card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748B;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.data-card-value {
+    font-size: 1rem;
+    color: #1E293B;
+    font-weight: 700;
+}
+
+.profile-summary-box {
+    margin: 0 24px 24px 24px;
+    background: #FFFFFF;
+    border-left: 4px solid #CC1F26;
+    border-radius: 4px 12px 12px 4px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.profile-summary-title {
+    color: #CC1F26;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+/* Micro-ajustes de Accesibilidad y Composición */
+.atleta-ficha-body {
+    padding: 0 !important;
+}
+
+.modal-atleta-header .atleta-ficha-nombre {
+    color: #FFFFFF !important;
+    margin-top: 25px !important;
+}
+
+.modal-atleta-header .atleta-ficha-documento {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.atleta-modal-close {
+    color: rgba(255, 255, 255, 0.8) !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.atleta-modal-close:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+}

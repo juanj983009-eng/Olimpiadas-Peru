@@ -1,14 +1,24 @@
-# Carpetas de compilación de Maven
-Target/
+# --- MAVEN COMPILATION TARGETS ---
 target/
+*.war
+*.ear
+*.jar
 
-# Archivos de configuración de entorno local
-.env
-
-# Configuraciones de IDEs y editores
-.vscode/
+# --- IDE CONFIGURATIONS (INTELLIJ / ECLIPSE / VSCODE) ---
 .idea/
 *.iml
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
 
-# Exclusión de herramientas de automatización y refactorización externa
-.github/
+# --- DOCKER & RUNTIME LOGS ---
+*.log
+logs/
+.docker/
+
+# --- OS BASURA ---
+.DS_Store
+Thumbs.db

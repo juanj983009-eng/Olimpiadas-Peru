@@ -11,16 +11,21 @@ const API_ATLETAS_URL = `${URL_BASE}/api/atletas`;
 let atletaId = null;
 let esEdicion = false;
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
 
     const form       = document.getElementById('formInscripcion');
     const btnSubmit  = document.getElementById('btnRegistro');
-    const delegacion = document.getElementById('delegacion');
+    const paisCodigo = document.getElementById('paisCodigo');
     const documento  = document.getElementById('documento');
 
     if (!form) {
         console.error('[registro.js] No se encontro #formInscripcion en el DOM.');
         return;
+    }
+
+    // Inicializar carga dinamica de paises
+    if (paisCodigo) {
+        await cargarPaises(paisCodigo);
     }
 
     form.addEventListener('submit', manejarEnvio);
@@ -32,20 +37,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (esEdicion) {
         configurarModoEdicion();
-        cargarDatosAtleta(atletaId);
+        await cargarDatosAtleta(atletaId);
     }
 
-    if (delegacion && documento) {
+    if (paisCodigo && documento) {
         const validarDocumento = () => {
-            const pais = delegacion.value;
+            const pais = paisCodigo.value;
             let valor = documento.value;
             let esValido = true;
             let mensaje = "";
 
             if (!pais) {
                 esValido = false;
-                mensaje = "Debe seleccionar una delegacion.";
-            } else if (pais === "Perú") {
+                mensaje = "Debe seleccionar un pais.";
+            } else if (pais === "PER") {
                 valor = valor.replace(/[^0-9]/g, '').slice(0, 8);
                 if (documento.value !== valor) {
                     documento.value = valor;
@@ -84,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        delegacion.addEventListener('change', () => {
+        paisCodigo.addEventListener('change', () => {
             if (!esEdicion) {
                 documento.value = '';
             }
@@ -97,6 +102,33 @@ document.addEventListener('DOMContentLoaded', () => {
         documento.addEventListener('trigger-validation', validarDocumento);
     }
 });
+
+/**
+ * Carga dinamicamente la lista de paises desde la API rest y puebla el select.
+ * @param {HTMLSelectElement} selectElement Elemento de seleccion
+ */
+async function cargarPaises(selectElement) {
+    try {
+        const respuesta = await fetch(`${URL_BASE}/api/paises`, {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+        });
+        if (!respuesta.ok) {
+            throw new Error(`Fallo al cargar paises: HTTP ${respuesta.status}`);
+        }
+        const paises = await respuesta.json();
+        selectElement.innerHTML = '<option value="" disabled selected>Seleccionar...</option>';
+        paises.forEach(pais => {
+            const option = document.createElement('option');
+            option.value = pais.codigoIso;
+            option.textContent = pais.nombre;
+            selectElement.appendChild(option);
+        });
+    } catch (error) {
+        console.error('[registro.js] Error al poblar catalogo de paises:', error);
+        selectElement.innerHTML = '<option value="">Error al cargar paises</option>';
+    }
+}
 
 /**
  * Cambia los textos de la interfaz dinamica para el modo de edicion.
@@ -144,7 +176,7 @@ async function cargarDatosAtleta(id) {
         if (form) {
             if (form.nombres) form.nombres.value = atleta.nombres || '';
             if (form.apellidos) form.apellidos.value = atleta.apellidos || '';
-            if (form.delegacion) form.delegacion.value = atleta.delegacion || '';
+            if (form.paisCodigo) form.paisCodigo.value = atleta.paisCodigo || '';
             if (form.disciplina) form.disciplina.value = atleta.disciplina || '';
             if (form.categoria) form.categoria.value = atleta.categoria || '';
             if (form.documento) form.documento.value = atleta.dni || '';
@@ -162,13 +194,13 @@ async function cargarDatosAtleta(id) {
                 telefonoField.value = '999999999';
             }
             if (ciudadField) {
-                ciudadField.value = atleta.delegacion || '';
+                ciudadField.value = atleta.paisCodigo || '';
             }
 
             // Disparar evento de validacion para actualizar el estado del documento
             const documento = document.getElementById('documento');
             if (documento) {
-                documento.dispatchEvent(new Event('input'));
+                documento.dispatchEvent(new Event('trigger-validation'));
             }
         }
     } catch (error) {
@@ -207,7 +239,7 @@ async function manejarEnvio(evento) {
                 disciplina: form.disciplina?.value?.trim()   ?? '',
                 categoria:  form.categoria?.value?.trim()    ?? '',
                 documento:  form.documento?.value?.trim()    ?? '',
-                delegacion: form.delegacion?.value?.trim()   ?? ''
+                paisCodigo: form.paisCodigo?.value?.trim()   ?? ''
             };
             respuesta = await fetch(`${API_ATLETAS_URL}?id=${atletaId}`, {
                 method:  'PUT',
@@ -223,7 +255,7 @@ async function manejarEnvio(evento) {
                 disciplina: form.disciplina?.value?.trim()   ?? '',
                 categoria:  form.categoria?.value?.trim()    ?? '',
                 documento:  form.documento?.value?.trim()    ?? '',
-                delegacion: form.delegacion?.value?.trim()   ?? ''
+                paisCodigo: form.paisCodigo?.value?.trim()   ?? ''
             });
             respuesta = await fetch(API_ATLETAS_URL, {
                 method:  'POST',
@@ -287,7 +319,7 @@ async function manejarEnvio(evento) {
         console.error('[registro.js] Error de red:', errorRed);
         mostrarMensaje('error', `
             <strong>Sin conexion con el servidor.</strong> 
-            Verifique que Tomcat este corriendo en el puerto 8081.
+            Verifique que el backend este en linea.
             <small class="d-block mt-1 text-muted">${errorRed.message}</small>
         `);
     } finally {

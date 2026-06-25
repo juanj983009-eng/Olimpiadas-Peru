@@ -1,13 +1,13 @@
 package com.olimpiadas.dto;
 
 /**
- * DTO para capturar la petición de creación/registro de un atleta.
+ * DTO para la solicitud de registro o modificacion de atleta.
  */
 public record AtletaRequestDTO(
     String nombres,
     String apellidos,
     String disciplina,
     String categoria,
-    String documento, // Recibido como "documento" en el formulario
-    String delegacion
+    String documento,
+    String paisCodigo
 ) {}

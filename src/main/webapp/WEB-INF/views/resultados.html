@@ -3,24 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cronograma y resultados en tiempo real de las Olimpiadas PERÚ 2026. Horarios, sedes y estados de competencia para Lima 2026.">
-    <title>Cronograma de Eventos – Olimpiadas PERÚ 2026</title>
+    <meta name="description" content="Cronograma y resultados en tiempo real de las Olimpiadas PERU 2026. Horarios, sedes y estados de competencia para Lima 2026.">
+    <title>Cronograma de Eventos – Olimpiadas PERU 2026</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Animate.css v4.1.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- Hover.css v2.3.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css"/>
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/proyecto.css">
+    <!-- Web App Manifest (icono de trofeo para notificaciones del navegador y PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="assets/icon-512.png">
 </head>
 <body>
 
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-olimpiadas sticky-top" role="navigation" aria-label="Navegación principal">
+    <nav class="navbar navbar-expand-lg navbar-olimpiadas sticky-top" role="navigation" aria-label="Navegacion principal">
         <div class="container">
-            <a class="navbar-brand" href="index.html" aria-label="Olimpiadas Perú 2026 – Inicio">
+            <a class="navbar-brand" href="index.html" aria-label="Olimpiadas Peru 2026 – Inicio">
                 <i class="bi bi-trophy-fill" aria-hidden="true"></i>
-                OLIMPIADAS PERÚ
+                OLIMPIADAS PERU
             </a>
 
             <button class="navbar-toggler" type="button"
@@ -28,7 +35,7 @@
                     data-bs-target="#navbarPrincipal"
                     aria-controls="navbarPrincipal"
                     aria-expanded="false"
-                    aria-label="Abrir menú de navegación">
+                    aria-label="Abrir menu de navegacion">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -67,7 +74,7 @@
     <!-- PAGE TITLE -->
     <section class="page-title-section page-title-section--imagen" aria-labelledby="titulo-pagina">
         <div class="container">
-            <nav aria-label="Ruta de navegación">
+            <nav aria-label="Ruta de navegacion">
                 <ol class="breadcrumb mb-1 breadcrumb-sm">
                     <li class="breadcrumb-item"><a href="index.html" class="text-rojo text-decoration-none">Inicio</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Resultados</li>
@@ -79,12 +86,24 @@
                         <i class="bi bi-calendar3 text-rojo me-2" aria-hidden="true"></i>
                         Cronograma de Competencias
                     </h1>
-                    <p class="subtitle">Horarios y sedes para el día de hoy — Lima, 19 de Abril 2026</p>
+                    <p class="subtitle">Horarios y sedes actualizados en tiempo real — Lima 2026</p>
                 </div>
-                <span class="badge-live" aria-label="Resultados actualizados en vivo">
-                    <i class="bi bi-broadcast me-1" aria-hidden="true"></i>
-                    En Vivo
-                </span>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge-live" aria-label="Resultados actualizados en vivo">
+                        <i class="bi bi-broadcast me-1" aria-hidden="true"></i>
+                        En Vivo
+                    </span>
+                    <!-- Boton de administracion exclusivo del panel -->
+                    <button type="button"
+                            id="btn-abrir-nueva-competencia"
+                            class="btn btn-sm hvr-grow-shadow"
+                            style="background: linear-gradient(135deg,#dc2626,#b91c1c); color:#fff; border:none; border-radius: 8px; padding: 8px 16px; font-weight: 600; font-size: 0.85rem;"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modal-nueva-competencia"
+                            aria-label="Abrir panel de administracion para registrar nueva competencia">
+                        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Nueva Competencia
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -93,18 +112,18 @@
     <main class="container pb-5" id="contenido-principal">
 
         <!-- Leyenda de colores -->
-        <div class="d-flex flex-wrap gap-3 mb-4 animate-in" aria-label="Leyenda de colores de celdas">
+        <div class="d-flex flex-wrap gap-3 mb-4 animate-in" aria-label="Leyenda de estados">
             <div class="d-flex align-items-center gap-2">
-                <div class="leyenda-color leyenda-color--azul" aria-hidden="true"></div>
-                <span class="leyenda-texto">Evento multi-turno (rowspan)</span>
+                <div class="leyenda-color" style="background:#16a34a;width:14px;height:14px;border-radius:50%;" aria-hidden="true"></div>
+                <span class="leyenda-texto">Finalizado</span>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <div class="leyenda-color leyenda-color--amarillo" aria-hidden="true"></div>
-                <span class="leyenda-texto">Receso oficial (colspan)</span>
+                <div class="leyenda-color" style="background:#dc2626;width:14px;height:14px;border-radius:50%;" aria-hidden="true"></div>
+                <span class="leyenda-texto">En Vivo</span>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <div class="leyenda-color leyenda-color--verde" aria-hidden="true"></div>
-                <span class="leyenda-texto">Evento final / decisivo</span>
+                <div class="leyenda-color" style="background:#2563eb;width:14px;height:14px;border-radius:50%;" aria-hidden="true"></div>
+                <span class="leyenda-texto">Programado</span>
             </div>
         </div>
 
@@ -112,150 +131,40 @@
         <div class="card-contenido animate-in animate-in-delay-1">
             <header class="card-header-olimpica" aria-label="Encabezado tabla cronograma">
                 <i class="bi bi-calendar-event-fill icon-calendario" aria-hidden="true"></i>
-                <h2>Jornada Completa – Sábado 19 de Abril</h2>
+                <h2>Jornada Completa — Lima 2026</h2>
             </header>
 
             <div class="table-responsive">
                 <table class="table tabla-olimpica mb-0"
                        aria-describedby="desc-cronograma">
                     <caption>
-                        Cronograma de competencias por sede y horario
-                        <span class="caption-badge">Día 1</span>
+                        Cronograma oficial de competencias por sede y horario
                         <span id="desc-cronograma" class="visually-hidden">
-                            Tabla de horarios de competencias Lima 2026. Columnas: Horario, Estadio Nacional y Videna.
-                            La celda de Atletismo abarca dos turnos horarios (rowspan=2).
-                            El Receso Oficial abarca ambas sedes (colspan=2).
+                            Tabla de horarios de competencias Lima 2026. Columnas: Fecha/Hora, Disciplina, Evento y Fase, Lugar, Estado y Podio Olimpico.
                         </span>
                     </caption>
                     <thead>
                         <tr>
-                            <th scope="col" id="th-horario" class="col-horario">
-                                <i class="bi bi-clock me-1" aria-hidden="true"></i>
-                                Horario
+                            <th scope="col" id="th-fecha-hora">
+                                <i class="bi bi-clock me-1" aria-hidden="true"></i>Fecha y Hora
                             </th>
-                            <th scope="col" id="th-estadio" class="text-center">
-                                <i class="bi bi-building me-1" aria-hidden="true"></i>
-                                Estadio Nacional
+                            <th scope="col" id="th-disciplina">
+                                <i class="bi bi-activity me-1" aria-hidden="true"></i>Disciplina
                             </th>
-                            <th scope="col" id="th-videna" class="text-center">
-                                <i class="bi bi-building-fill me-1" aria-hidden="true"></i>
-                                Videna
+                            <th scope="col" id="th-evento">
+                                <i class="bi bi-award me-1" aria-hidden="true"></i>Evento y Fase
                             </th>
+                            <th scope="col" id="th-lugar">Lugar</th>
+                            <th scope="col" id="th-estado">Estado</th>
+                            <th scope="col" id="th-podio" class="text-center">Podio Olimpico</th>
                         </tr>
                     </thead>
-                    <tbody id="tabla-cronograma-body">
-                        <!-- Turno 1: 08:00 – 11:00 -->
-                        <tr>
-                            <th scope="row" class="py-3 celda-horario-fila">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-circle-fill me-1 indicador-estado indicador-verde" aria-label="En curso"></i>
-                                    08:00 – 11:00
-                                </div>
-                            </th>
-                            <td rowspan="2" class="celda-evento-principal text-start" aria-label="Atletismo – Clasificatorias 100 metros – evento que abarca dos turnos horarios">
-                                <div class="celda-flex-content--vertical">
-                                    <span class="evento-nombre">ATLETISMO</span>
-                                    <span class="evento-sub">
-                                        <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
-                                        Clasificatorias 100m
-                                    </span>
-                                    <span class="badge-turno">
-                                        ← 2 turnos
-                                    </span>
-                                </div>
-                            </td>
-                            <td class="text-center">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-water me-1 icon-natacion" aria-hidden="true"></i>
-                                    Natación Libre
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- Turno 2: 11:00 – 13:00 -->
-                        <tr>
-                            <th scope="row" class="py-3 celda-horario-fila">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-circle-fill me-1 indicador-estado indicador-verde" aria-label="En curso"></i>
-                                    11:00 – 13:00
-                                </div>
-                            </th>
-                            <td class="text-center">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-water me-1 icon-natacion" aria-hidden="true"></i>
-                                    Natación Relevos
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- Receso: 13:00 – 14:00 -->
-                        <tr>
-                            <th scope="row" class="py-3 celda-horario-fila">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-moon-stars me-1 icon-receso" aria-hidden="true"></i>
-                                    13:00 – 14:00
-                                </div>
-                            </th>
-                            <td colspan="2" class="celda-receso text-center" aria-label="Receso oficial de una hora que abarca el Estadio Nacional y la Videna">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-clock-history me-2" aria-hidden="true"></i>
-                                    Receso Oficial — Pausa de 1 hora en todas las sedes
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- Turno 3: 14:00 – 16:00 -->
-                        <tr>
-                            <th scope="row" class="py-3 celda-horario-fila">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-circle-fill me-1 indicador-estado indicador-azul" aria-label="Programado"></i>
-                                    14:00 – 16:00
-                                </div>
-                            </th>
-                            <td class="fw-bold text-center">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-volleyball me-1 icon-voley" aria-hidden="true"></i>
-                                    Vóley: <span class="text-rojo">PER</span> vs <span class="text-azul">BRA</span>
-                                </div>
-                            </td>
-                            <td class="celda-exito text-center" aria-label="Final de Ciclismo — evento decisivo">
-                                <div class="celda-flex-content--vertical">
-                                    <div>
-                                        <i class="bi bi-bicycle me-1" aria-hidden="true"></i>
-                                        Final Ciclismo
-                                    </div>
-                                    <div class="evento-decisivo-label">
-                                        <i class="bi bi-star-fill me-1" aria-hidden="true"></i>Evento Decisivo
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <!-- Turno 4: 16:00 – 18:00 -->
-                        <tr>
-                            <th scope="row" class="py-3 celda-horario-fila">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-circle me-1 indicador-estado indicador-gris" aria-label="Próximamente"></i>
-                                    16:00 – 18:00
-                                </div>
-                            </th>
-                            <td class="text-center">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-person-arms-up me-1 icon-judo" aria-hidden="true"></i>
-                                    Judo — Categoría Ligero
-                                </div>
-                            </td>
-                            <td class="text-center">
-                                <div class="celda-flex-content">
-                                    <i class="bi bi-bicycle me-1 icon-natacion-fondo" aria-hidden="true"></i>
-                                    Natación de Fondo
-                                </div>
-                            </td>
-                        </tr>
+                    <tbody id="tbody-competencias">
+                        <!-- Inyeccion dinamica mediante resultados.js -->
                     </tbody>
                     <tfoot id="tabla-cronograma-foot">
                         <tr>
-                            <td colspan="3" class="text-center py-2 text-muted small">
+                            <td colspan="6" class="text-center py-2 text-muted small">
                                 Cronograma oficial sujeto a cambios. Lima 2026.
                             </td>
                         </tr>
@@ -264,16 +173,6 @@
             </div>
         </div><!-- /card-contenido -->
 
-        <!-- Nota informativa accesible -->
-        <div class="mt-4 p-3 rounded-3 animate-in animate-in-delay-2 nota-informativa"
-             role="note"
-             aria-label="Notas sobre la tabla de cronograma">
-            <i class="bi bi-info-circle-fill me-2 text-rojo" aria-hidden="true"></i>
-            <strong>Sobre la tabla:</strong> Las celdas <em>azules</em> usan <code>rowspan="2"</code> para indicar eventos multi-turno.
-            Las celdas <em>amarillas</em> usan <code>colspan="2"</code> para el receso que afecta a todas las sedes simultáneamente.
-            Todos los encabezados usan <code>scope</code> para máxima accesibilidad.
-        </div>
-
     </main>
 
     <!-- FOOTER -->
@@ -281,7 +180,7 @@
         <div class="container text-center">
             <p class="footer-brand">
                 <i class="bi bi-trophy-fill me-2 icon-oro" aria-hidden="true"></i>
-                OLIMPIADAS PERÚ 2026
+                OLIMPIADAS PERU 2026
             </p>
             <p class="footer-tagline">Lima · Sede Panamericana de la Excelencia Deportiva</p>
 
@@ -303,12 +202,209 @@
             <hr>
 
             <p class="footer-copy">
-                © 2026 Comité Olímpico Peruano &nbsp;|&nbsp;
+                &copy; 2026 Comite Olimpico Peruano &nbsp;|&nbsp;
                 <span class="accent">Lima 2026</span>
             </p>
-            <p class="footer-academic">Proyecto Académico — Desarrollo Web — Juan Parra </p>
+            <p class="footer-academic">Proyecto Academico — Desarrollo Web — Juan Parra</p>
         </div>
     </footer>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         MODAL 1 — Registro de nueva competencia
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade"
+         id="modal-nueva-competencia"
+         tabindex="-1"
+         role="dialog"
+         aria-labelledby="modal-nueva-titulo"
+         aria-modal="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 25px 60px rgba(0,0,0,0.2);">
+
+                <div class="modal-header" style="background: linear-gradient(135deg,#dc2626,#b91c1c); border-radius: 16px 16px 0 0; border: none;">
+                    <h5 class="modal-title text-white fw-bold" id="modal-nueva-titulo">
+                        <i class="bi bi-calendar-plus me-2" aria-hidden="true"></i>Registrar Nueva Competencia
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <form id="form-nueva-competencia" novalidate>
+
+                        <div class="mb-3">
+                            <label for="nueva-disciplina" class="form-label fw-semibold">
+                                Disciplina <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <select id="nueva-disciplina" name="disciplina" class="form-select" required>
+                                <option value="">Seleccionar disciplina...</option>
+                                <option value="atletismo">Atletismo</option>
+                                <option value="natacion">Natacion</option>
+                                <option value="voley">Voley</option>
+                                <option value="ciclismo">Ciclismo</option>
+                                <option value="judo">Judo</option>
+                                <option value="boxeo">Boxeo</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nueva-evento" class="form-label fw-semibold">
+                                Nombre del Evento <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text"
+                                   id="nueva-evento"
+                                   name="evento"
+                                   class="form-control"
+                                   placeholder="Ej: Final 100m Masculino"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nueva-fase" class="form-label fw-semibold">
+                                Fase <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <select id="nueva-fase" name="fase" class="form-select" required>
+                                <option value="">Seleccionar fase...</option>
+                                <option value="Clasificacion">Clasificacion</option>
+                                <option value="Cuartos de Final">Cuartos de Final</option>
+                                <option value="Semifinal">Semifinal</option>
+                                <option value="Final">Final</option>
+                                <option value="Eliminacion Directa">Eliminacion Directa</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nueva-fecha-hora" class="form-label fw-semibold">
+                                Fecha y Hora <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <input type="datetime-local"
+                                   id="nueva-fecha-hora"
+                                   name="fechaHora"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nueva-lugar" class="form-label fw-semibold">
+                                Estadio / Lugar <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <input type="text"
+                                   id="nueva-lugar"
+                                   name="lugar"
+                                   class="form-control"
+                                   placeholder="Ej: Estadio Nacional de Lima"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <!-- Zona de feedback inline -->
+                        <div id="feedback-nueva" class="alert py-2 mt-2" hidden role="alert" aria-live="polite"></div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                            <button type="submit"
+                                    id="btn-submit-nueva"
+                                    class="btn hvr-grow-shadow"
+                                    style="background: linear-gradient(135deg,#dc2626,#b91c1c); color:#fff; border:none; font-weight: 600;">
+                                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Guardar Competencia
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         MODAL 2 — Registro de podio / finalizacion de competencia
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <div class="modal fade"
+         id="modal-registrar-podio"
+         tabindex="-1"
+         role="dialog"
+         aria-labelledby="modal-podio-titulo"
+         aria-modal="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 25px 60px rgba(0,0,0,0.2);">
+
+                <div class="modal-header" style="background: #1E293B; border-radius: 16px 16px 0 0; border: none;">
+                    <h5 class="modal-title text-white fw-bold" id="modal-podio-titulo">
+                        <i class="bi bi-trophy-fill me-2" aria-hidden="true"></i>Registrar Podio Olimpico
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <!-- Identificador oculto de la competencia en curso -->
+                    <input type="hidden" id="podio-competencia-id" value="">
+
+                    <!-- Etiqueta del evento en curso -->
+                    <div class="mb-4 p-3 rounded-3" style="background-color: #E0F2FE; color: #0369A1; border-left: 4px solid #0EA5E9;">
+                        <p class="mb-0 text-sm" style="color: #0369A1; font-size: 0.85rem;">Registrando resultados para:</p>
+                        <p class="mb-0 fw-bold" id="podio-evento-label" style="color: #0369A1; font-size: 1rem;"></p>
+                    </div>
+
+                    <form id="form-registrar-podio" novalidate>
+
+                        <div class="mb-3">
+                            <label for="select-oro" class="form-label fw-semibold">
+                                <i class="bi bi-award-fill text-warning me-1" aria-hidden="true"></i>
+                                Medalla de Oro <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <select id="select-oro" name="oroId" class="form-select" required>
+                                <option value="">Cargando atletas...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="select-plata" class="form-label fw-semibold">
+                                <i class="bi bi-award-fill text-secondary me-1" aria-hidden="true"></i>
+                                Medalla de Plata <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <select id="select-plata" name="plataId" class="form-select" required>
+                                <option value="">Cargando atletas...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="select-bronce" class="form-label fw-semibold">
+                                <i class="bi bi-award-fill me-1" style="color:#c2410c;" aria-hidden="true"></i>
+                                Medalla de Bronce <span class="text-danger" aria-hidden="true">*</span>
+                            </label>
+                            <select id="select-bronce" name="bronceId" class="form-select" required>
+                                <option value="">Cargando atletas...</option>
+                            </select>
+                        </div>
+
+                        <!-- Zona de feedback inline -->
+                        <div id="feedback-podio" class="alert py-2 mt-2" hidden role="alert" aria-live="polite"></div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                            <button type="submit"
+                                    id="btn-submit-podio"
+                                    class="btn hvr-grow-shadow"
+                                    style="background-color: #CC1F26 !important; border-color: #CC1F26 !important; color: #FFFFFF !important; font-weight: 600;">
+                                <i class="bi bi-trophy-fill me-1" aria-hidden="true"></i>Confirmar Podio
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/resultados.js"></script>

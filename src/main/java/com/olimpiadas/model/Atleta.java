@@ -13,7 +13,7 @@ public class Atleta {
     private String disciplina;
     private String categoria;
     private String dniPasaporte;
-    private String delegacion;
+    private String paisCodigo;
     private LocalDateTime fechaRegistro;
     private boolean activo = true;
 
@@ -34,13 +34,13 @@ public class Atleta {
 
     public Atleta(String nombres, String apellidos,
                   String disciplina, String categoria,
-                  String dniPasaporte, String delegacion) {
+                  String dniPasaporte, String paisCodigo) {
         this.nombres       = nombres;
         this.apellidos     = apellidos;
         this.disciplina    = disciplina;
         this.categoria     = categoria;
         this.dniPasaporte  = dniPasaporte;
-        this.delegacion    = delegacion;
+        this.paisCodigo    = paisCodigo;
         this.fechaRegistro = LocalDateTime.now();
     }
 
@@ -106,12 +106,12 @@ public class Atleta {
         this.fechaRegistro = fechaRegistro;
     }
 
-    public String getDelegacion() {
-        return delegacion;
+    public String getPaisCodigo() {
+        return paisCodigo;
     }
 
-    public void setDelegacion(String delegacion) {
-        this.delegacion = delegacion;
+    public void setPaisCodigo(String paisCodigo) {
+        this.paisCodigo = paisCodigo;
     }
 
     public boolean isActivo() {
@@ -130,6 +130,8 @@ public class Atleta {
                ", apellidos='" + apellidos + '\'' +
                ", disciplina='" + disciplina + '\'' +
                ", categoria='" + categoria + '\'' +
+               ", dniPasaporte='" + dniPasaporte + '\'' +
+               ", paisCodigo='" + paisCodigo + '\'' +
                ", fechaRegistro=" + fechaRegistro +
                ", activo=" + activo +
                '}';

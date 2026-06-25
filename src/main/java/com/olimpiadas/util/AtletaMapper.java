@@ -28,7 +28,7 @@ public final class AtletaMapper {
             atleta.getApellidos(),
             atleta.getDniPasaporte(),
             atleta.getDisciplina(),
-            atleta.getDelegacion(),
+            atleta.getPaisCodigo(),
             atleta.getCategoria(),
             atleta.getFechaRegistro() != null ? atleta.getFechaRegistro().toString() : "",
             atleta.isActivo()

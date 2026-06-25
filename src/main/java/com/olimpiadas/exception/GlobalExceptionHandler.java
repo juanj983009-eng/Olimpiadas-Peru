@@ -9,12 +9,17 @@ import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.time.Instant;
+
+import com.olimpiadas.util.JsonMapper;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * Interceptor global de excepciones para las rutas de la API.
@@ -23,7 +28,8 @@ import java.time.Instant;
 @WebFilter(filterName = "GlobalExceptionHandler", urlPatterns = "/api/*")
 public class GlobalExceptionHandler implements Filter {
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private final ObjectMapper objectMapper = JsonMapper.get();
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -34,6 +40,18 @@ public class GlobalExceptionHandler implements Filter {
             throws IOException, ServletException {
         
         HttpServletResponse httpResponse = (HttpServletResponse) response;
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+
+        // Centralizacion de cabeceras CORS para todas las respuestas de la API
+        httpResponse.setHeader("Access-Control-Allow-Origin", "*");
+        httpResponse.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+        httpResponse.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+        // Resolucion automatica de solicitudes preflight OPTIONS
+        if ("OPTIONS".equalsIgnoreCase(httpRequest.getMethod())) {
+            httpResponse.setStatus(HttpServletResponse.SC_OK);
+            return;
+        }
         
         try {
             chain.doFilter(request, response);
@@ -96,15 +114,20 @@ public class GlobalExceptionHandler implements Filter {
 
     /**
      * Intercepta de forma quirurgica excepciones de tiempo de ejecucion generales.
+     * Loguea el error interno con traza completa y retorna una respuesta sanitizada.
      *
      * @param ex excepcion general.
      * @return ResponseEntity estructurado con ErrorDetails y codigo 500.
      */
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<ErrorDetails> manejarErrorGeneral(Throwable ex) {
+        // Registro de traza de stacktrace completa con severidad critica para soporte interno
+        logger.error("Excepción interna no controlada detectada: ", ex);
+
+        // Mensaje generico, opaco y sanitizado para prevenir fuga de informacion sensible (revelacion de tablas o esquema)
         ErrorDetails details = new ErrorDetails(
             Instant.now().toString(),
-            ex.getMessage() != null ? ex.getMessage() : "Ocurrio un error inesperado en el servidor.",
+            "Ocurrió un error inesperado al procesar la solicitud en el servidor.",
             "Error interno de ejecucion del sistema.",
             HttpServletResponse.SC_INTERNAL_SERVER_ERROR
         );

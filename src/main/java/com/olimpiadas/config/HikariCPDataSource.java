@@ -9,6 +9,7 @@ import com.zaxxer.hikari.HikariDataSource;
 /**
  * Componente de configuracion para la gestion del pool de conexiones HikariCP.
  * Provee conexiones concurrentes seguras y optimizadas para el acceso a datos.
+ * Aplica politicas estrictas Fail-Fast segun el principio Twelve-Factor App.
  */
 public class HikariCPDataSource {
 
@@ -17,16 +18,28 @@ public class HikariCPDataSource {
     static {
         HikariConfig config = new HikariConfig();
 
-        String dbUrl = System.getenv("DB_URL") != null ? System.getenv("DB_URL")
-                : "jdbc:postgresql://localhost:5432/olimpiadas_db";
-        String dbUser = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "postgres";
-        String dbPass = System.getenv("DB_PASS") != null ? System.getenv("DB_PASS") : "964236557";
+        // Recuperacion de variables de entorno de infraestructura
+        String dbUrl  = System.getenv("DB_URL");
+        String dbUser = System.getenv("DB_USER");
+        String dbPass = System.getenv("DB_PASS");
+
+        // Validacion estricta Fail-Fast para impedir despliegues incorrectos sin configuracion adecuada
+        if (dbUrl == null || dbUrl.isBlank()) {
+            throw new IllegalStateException("Fallo critico de inicio: La variable de entorno 'DB_URL' no esta definida.");
+        }
+        if (dbUser == null || dbUser.isBlank()) {
+            throw new IllegalStateException("Fallo critico de inicio: La variable de entorno 'DB_USER' no esta definida.");
+        }
+        if (dbPass == null || dbPass.isBlank()) {
+            throw new IllegalStateException("Fallo critico de inicio: La variable de entorno 'DB_PASS' no esta definida.");
+        }
 
         config.setJdbcUrl(dbUrl);
         config.setUsername(dbUser);
         config.setPassword(dbPass);
         config.setDriverClassName("org.postgresql.Driver");
 
+        // Configuraciones de dimensionamiento y timeouts optimizadas para entornos concurrentes
         config.setMaximumPoolSize(10);
         config.setMinimumIdle(2);
         config.setIdleTimeout(30000);
