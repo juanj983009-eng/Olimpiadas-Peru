@@ -52,20 +52,20 @@ public class MedalleroDAOImpl implements MedalleroDAO {
     @Override
     public List<com.olimpiadas.dto.MedalleroDTO> obtenerRankingOficial() throws java.sql.SQLException {
         List<com.olimpiadas.dto.MedalleroDTO> ranking = new ArrayList<>();
-        String sql = "SELECT p.codigo as pais_codigo, p.nombre as pais_nombre, " +
-                     "COUNT(CASE WHEN r.medalla = 'ORO' THEN 1 END) as oro, " +
-                     "COUNT(CASE WHEN r.medalla = 'PLATA' THEN 1 END) as plata, " +
-                     "COUNT(CASE WHEN r.medalla = 'BRONCE' THEN 1 END) as bronce, " +
-                     "COUNT(r.id) as total " +
-                     "FROM paises p " +
-                     "LEFT JOIN atletas a ON p.codigo = a.pais_codigo " +
-                     "LEFT JOIN resultados_podio r ON a.id = r.atleta_id " +
-                     "GROUP BY p.codigo, p.nombre " +
-                     "HAVING COUNT(r.id) > 0 " +
-                     "ORDER BY oro DESC, plata DESC, bronce DESC, total DESC";
+
+        // Consulta limpia sobre vista_medallero — fuente de verdad oficial del esquema.
+        // La vista filtra internamente países sin medallas mediante COALESCE(x, 0)
+        // y ordena por oro DESC, plata DESC, bronce DESC, pais ASC.
+        final String SQL_RANKING =
+            "SELECT codigo_iso   AS pais_codigo, " +
+            "       pais         AS pais_nombre, " +
+            "       oro, plata, bronce, total " +
+            "FROM   vista_medallero " +
+            "WHERE  total > 0 " +
+            "ORDER BY oro DESC, plata DESC, bronce DESC, pais ASC";
 
         try (Connection conn = HikariCPDataSource.getConexion();
-             PreparedStatement ps = conn.prepareStatement(sql);
+             PreparedStatement ps = conn.prepareStatement(SQL_RANKING);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -78,7 +78,12 @@ public class MedalleroDAOImpl implements MedalleroDAO {
                     rs.getInt("total")
                 ));
             }
+
+        } catch (SQLException e) {
+            logger.error("[MedalleroDAOImpl] Error al obtener ranking oficial desde vista_medallero: {}", e.getMessage());
+            return java.util.Collections.emptyList();
         }
+
         return ranking;
     }
 }

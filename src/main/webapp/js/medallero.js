@@ -49,6 +49,8 @@ window.addEventListener('load', function () {
             const tbody = document.getElementById('tbody-medallero');
             if (tbody) tbody.innerHTML = '';
 
+            // Delegación de banderas a FlagCDN (ISO 3166-1 alpha-2) via MAPEO_ISO
+
             datos.forEach((item, index) => {
                 const posicion = index + 1;
                 const countryName = item.pais_nombre || '';
@@ -65,7 +67,9 @@ window.addEventListener('load', function () {
                 bronces.push(item.bronce);
 
                 if (tbody) {
-                    const flagUrl = obtenerUrlBandera(item.pais_codigo, true);
+                    const codigoIso2 = MAPEO_ISO[(item.pais_codigo || '').toUpperCase().trim()]
+                                       || (item.pais_codigo || '').substring(0, 2).toLowerCase();
+                    const flagUrl = `https://flagcdn.com/w40/${codigoIso2}.png`;
 
                     let puestoClass = 'puesto-badge--neutro';
                     if (posicion === 1) puestoClass = 'puesto-1';
@@ -90,9 +94,9 @@ window.addEventListener('load', function () {
                         </td>
                         <th scope="row">
                             <img src="${flagUrl}"
-                                 alt="Bandera de ${countryName}"
+                                 alt="Bandera de ${item.pais_nombre || ''}"
                                  class="flag-img"
-                                 onerror="this.onerror=null; this.src='https://flagcdn.com/16x12/un.png';">
+                                 onerror="this.onerror=null; this.style.visibility='hidden';">
                             ${countryName.toUpperCase()}
                         </th>
                         <td class="${goldClass}">${item.oro}</td>
